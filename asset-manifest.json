@@ -1,13 +1,45 @@
 {
   "files": {
-    "main.css": "https://phonixfun.github.io/static/css/main.3de3942e.css",
-    "main.js": "https://phonixfun.github.io/static/js/main.dedd47cf.js",
+    "main.css": "https://phonixfun.github.io/static/css/main.d9dd02fe.css",
+    "main.js": "https://phonixfun.github.io/static/js/main.a5e26aa5.js",
+    "static/css/98.30a845fd.chunk.css": "https://phonixfun.github.io/static/css/98.30a845fd.chunk.css",
+    "static/js/98.23d21e9f.chunk.js": "https://phonixfun.github.io/static/js/98.23d21e9f.chunk.js",
+    "static/css/492.9d38ea1d.chunk.css": "https://phonixfun.github.io/static/css/492.9d38ea1d.chunk.css",
+    "static/js/492.44e0da65.chunk.js": "https://phonixfun.github.io/static/js/492.44e0da65.chunk.js",
+    "static/js/970.f674ad66.chunk.js": "https://phonixfun.github.io/static/js/970.f674ad66.chunk.js",
+    "static/js/117.12b16611.chunk.js": "https://phonixfun.github.io/static/js/117.12b16611.chunk.js",
+    "static/css/467.30a845fd.chunk.css": "https://phonixfun.github.io/static/css/467.30a845fd.chunk.css",
+    "static/js/467.77b6427a.chunk.js": "https://phonixfun.github.io/static/js/467.77b6427a.chunk.js",
+    "static/css/167.30a845fd.chunk.css": "https://phonixfun.github.io/static/css/167.30a845fd.chunk.css",
+    "static/js/167.01ce22cd.chunk.js": "https://phonixfun.github.io/static/js/167.01ce22cd.chunk.js",
+    "static/css/371.1ed1d722.chunk.css": "https://phonixfun.github.io/static/css/371.1ed1d722.chunk.css",
+    "static/js/371.cd755072.chunk.js": "https://phonixfun.github.io/static/js/371.cd755072.chunk.js",
+    "static/js/927.80c22b0d.chunk.js": "https://phonixfun.github.io/static/js/927.80c22b0d.chunk.js",
+    "static/js/254.afc00f63.chunk.js": "https://phonixfun.github.io/static/js/254.afc00f63.chunk.js",
+    "static/js/336.059d99ba.chunk.js": "https://phonixfun.github.io/static/js/336.059d99ba.chunk.js",
+    "static/js/642.ba90d5fa.chunk.js": "https://phonixfun.github.io/static/js/642.ba90d5fa.chunk.js",
     "index.html": "https://phonixfun.github.io/index.html",
-    "main.3de3942e.css.map": "https://phonixfun.github.io/static/css/main.3de3942e.css.map",
-    "main.dedd47cf.js.map": "https://phonixfun.github.io/static/js/main.dedd47cf.js.map"
+    "main.d9dd02fe.css.map": "https://phonixfun.github.io/static/css/main.d9dd02fe.css.map",
+    "main.a5e26aa5.js.map": "https://phonixfun.github.io/static/js/main.a5e26aa5.js.map",
+    "98.30a845fd.chunk.css.map": "https://phonixfun.github.io/static/css/98.30a845fd.chunk.css.map",
+    "98.23d21e9f.chunk.js.map": "https://phonixfun.github.io/static/js/98.23d21e9f.chunk.js.map",
+    "492.9d38ea1d.chunk.css.map": "https://phonixfun.github.io/static/css/492.9d38ea1d.chunk.css.map",
+    "492.44e0da65.chunk.js.map": "https://phonixfun.github.io/static/js/492.44e0da65.chunk.js.map",
+    "970.f674ad66.chunk.js.map": "https://phonixfun.github.io/static/js/970.f674ad66.chunk.js.map",
+    "117.12b16611.chunk.js.map": "https://phonixfun.github.io/static/js/117.12b16611.chunk.js.map",
+    "467.30a845fd.chunk.css.map": "https://phonixfun.github.io/static/css/467.30a845fd.chunk.css.map",
+    "467.77b6427a.chunk.js.map": "https://phonixfun.github.io/static/js/467.77b6427a.chunk.js.map",
+    "167.30a845fd.chunk.css.map": "https://phonixfun.github.io/static/css/167.30a845fd.chunk.css.map",
+    "167.01ce22cd.chunk.js.map": "https://phonixfun.github.io/static/js/167.01ce22cd.chunk.js.map",
+    "371.1ed1d722.chunk.css.map": "https://phonixfun.github.io/static/css/371.1ed1d722.chunk.css.map",
+    "371.cd755072.chunk.js.map": "https://phonixfun.github.io/static/js/371.cd755072.chunk.js.map",
+    "927.80c22b0d.chunk.js.map": "https://phonixfun.github.io/static/js/927.80c22b0d.chunk.js.map",
+    "254.afc00f63.chunk.js.map": "https://phonixfun.github.io/static/js/254.afc00f63.chunk.js.map",
+    "336.059d99ba.chunk.js.map": "https://phonixfun.github.io/static/js/336.059d99ba.chunk.js.map",
+    "642.ba90d5fa.chunk.js.map": "https://phonixfun.github.io/static/js/642.ba90d5fa.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.3de3942e.css",
-    "static/js/main.dedd47cf.js"
+    "static/css/main.d9dd02fe.css",
+    "static/js/main.a5e26aa5.js"
   ]
 }
