@@ -1,0 +1,277 @@
+{
+  "label": "baseline",
+  "revision": "e931de7",
+  "build": "production webpack fixture; working tree",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "viewport": {
+    "width": 844,
+    "height": 390,
+    "dpr": 1
+  },
+  "scope": "Desktop browser, not physical mobile. CPU submission times are not GPU timings.",
+  "scenarios": [
+    {
+      "name": "idle-menu-5s",
+      "elapsedMs": 5010.300000000745,
+      "frames": 5,
+      "framesPerSecond": 0.9979442348760067,
+      "cpuP50Ms": 0.4000000022351742,
+      "cpuP95Ms": 0.5,
+      "renderP95Ms": 0.3999999985098839,
+      "intervalP95Ms": 1000.6999999992549,
+      "callsP50": 4,
+      "trianglesP50": 16950,
+      "resources": {
+        "geometries": 14,
+        "textures": 9,
+        "programs": 6,
+        "dpr": 1,
+        "frameloop": "always"
+      }
+    },
+    {
+      "name": "idle-board-5s",
+      "elapsedMs": 5003.800000000745,
+      "frames": 5,
+      "framesPerSecond": 0.9992405771612086,
+      "cpuP50Ms": 2.5,
+      "cpuP95Ms": 5.699999999254942,
+      "renderP95Ms": 3.400000002235174,
+      "intervalP95Ms": 1001.6000000014901,
+      "callsP50": 20,
+      "trianglesP50": 549846,
+      "resources": {
+        "geometries": 29,
+        "textures": 11,
+        "programs": 10,
+        "dpr": 1,
+        "frameloop": "always"
+      }
+    },
+    {
+      "name": "selected-board-2s",
+      "elapsedMs": 2013.300000000745,
+      "frames": 2,
+      "framesPerSecond": 0.9933939303627178,
+      "cpuP50Ms": 3.5,
+      "cpuP95Ms": 3.5,
+      "renderP95Ms": 0.6999999992549419,
+      "intervalP95Ms": 999.7000000029802,
+      "callsP50": 20,
+      "trianglesP50": 549846,
+      "resources": {
+        "geometries": 29,
+        "textures": 11,
+        "programs": 10,
+        "dpr": 1,
+        "frameloop": "always"
+      }
+    },
+    {
+      "name": "recording-panel-idle-2s",
+      "elapsedMs": 2004.3999999985099,
+      "frames": 2,
+      "framesPerSecond": 0.9978048293761159,
+      "cpuP50Ms": 3.7999999970197678,
+      "cpuP95Ms": 3.7999999970197678,
+      "renderP95Ms": 0.5999999977648258,
+      "intervalP95Ms": 999.5,
+      "callsP50": 20,
+      "trianglesP50": 549846,
+      "resources": {
+        "geometries": 29,
+        "textures": 11,
+        "programs": 10,
+        "dpr": 1,
+        "frameloop": "always"
+      }
+    },
+    {
+      "name": "record-3s-with-board",
+      "elapsedMs": 3046.800000000745,
+      "frames": 3,
+      "framesPerSecond": 0.9846396218981444,
+      "cpuP50Ms": 3,
+      "cpuP95Ms": 3.7999999970197678,
+      "renderP95Ms": 0.5999999977648258,
+      "intervalP95Ms": 1001.5,
+      "callsP50": 20,
+      "trianglesP50": 549846,
+      "resources": {
+        "geometries": 29,
+        "textures": 11,
+        "programs": 10,
+        "dpr": 1,
+        "frameloop": "always"
+      }
+    },
+    {
+      "name": "seven-shell-pickup-and-sow",
+      "elapsedMs": 7340.199999999255,
+      "frames": 8,
+      "framesPerSecond": 1.0898885588949636,
+      "cpuP50Ms": 3,
+      "cpuP95Ms": 3.399999998509884,
+      "renderP95Ms": 0.7000000029802322,
+      "intervalP95Ms": 1001.1000000014901,
+      "callsP50": 20,
+      "trianglesP50": 549846,
+      "resources": {
+        "geometries": 29,
+        "textures": 11,
+        "programs": 10,
+        "dpr": 1,
+        "frameloop": "always"
+      }
+    },
+    {
+      "name": "paused-board-2s",
+      "elapsedMs": 2013.300000000745,
+      "frames": 2,
+      "framesPerSecond": 0.9933939303627178,
+      "cpuP50Ms": 0.6000000014901161,
+      "cpuP95Ms": 0.6000000014901161,
+      "renderP95Ms": 0.6000000014901161,
+      "intervalP95Ms": 1000.3999999985099,
+      "callsP50": 20,
+      "trianglesP50": 549846,
+      "resources": {
+        "geometries": 29,
+        "textures": 11,
+        "programs": 10,
+        "dpr": 1,
+        "frameloop": "always"
+      }
+    },
+    {
+      "name": "capture-42-with-pause-resume",
+      "elapsedMs": 2555.400000002235,
+      "frames": 3,
+      "framesPerSecond": 1.1739845034035281,
+      "cpuP50Ms": 5.399999998509884,
+      "cpuP95Ms": 13.900000002235174,
+      "renderP95Ms": 13.900000002235174,
+      "intervalP95Ms": 998.5,
+      "callsP50": 20,
+      "trianglesP50": 549846,
+      "resources": {
+        "geometries": 29,
+        "textures": 11,
+        "programs": 10,
+        "dpr": 1,
+        "frameloop": "always"
+      }
+    },
+    {
+      "name": "endgame-sweep",
+      "elapsedMs": 4011.199999999255,
+      "frames": 4,
+      "framesPerSecond": 0.9972078181094792,
+      "cpuP50Ms": 5.099999997764826,
+      "cpuP95Ms": 15.300000000745058,
+      "renderP95Ms": 11.5,
+      "intervalP95Ms": 1000.8000000007451,
+      "callsP50": 20,
+      "trianglesP50": 549846,
+      "resources": {
+        "geometries": 14,
+        "textures": 1,
+        "programs": 6,
+        "dpr": 1,
+        "frameloop": "always"
+      }
+    },
+    {
+      "name": "teacher-fixture-and-exports",
+      "elapsedMs": 1455.2999999970198,
+      "frames": 0,
+      "framesPerSecond": 0,
+      "cpuP50Ms": null,
+      "cpuP95Ms": null,
+      "renderP95Ms": null,
+      "intervalP95Ms": null,
+      "callsP50": null,
+      "trianglesP50": null,
+      "resources": {
+        "geometries": 14,
+        "textures": 1,
+        "programs": 6,
+        "dpr": 1,
+        "frameloop": "always"
+      }
+    },
+    {
+      "name": "teacher-review-idle-2s",
+      "elapsedMs": 2000.8999999985099,
+      "frames": 0,
+      "framesPerSecond": 0,
+      "cpuP50Ms": null,
+      "cpuP95Ms": null,
+      "renderP95Ms": null,
+      "intervalP95Ms": null,
+      "callsP50": null,
+      "trianglesP50": null,
+      "resources": {
+        "geometries": 14,
+        "textures": 1,
+        "programs": 6,
+        "dpr": 1,
+        "frameloop": "always"
+      }
+    }
+  ],
+  "checks": {
+    "recording": {
+      "actualMs": 3004.60000000149,
+      "decodedSeconds": 2.94,
+      "bytes": 12350,
+      "phases": {
+        "preparing": 17006.10000000149,
+        "ready": 17006.10000000149,
+        "recording": 17006.300000000745,
+        "finalizing": 20010.900000002235,
+        "saving": 20024.60000000149
+      }
+    },
+    "pauseMatricesUnchanged": true,
+    "captureStoreCount": 42,
+    "replayResources": [
+      {
+        "geometries": 14,
+        "textures": 1,
+        "programs": 6,
+        "dpr": 1,
+        "frameloop": "always"
+      },
+      {
+        "geometries": 14,
+        "textures": 1,
+        "programs": 6,
+        "dpr": 1,
+        "frameloop": "always"
+      },
+      {
+        "geometries": 14,
+        "textures": 1,
+        "programs": 6,
+        "dpr": 1,
+        "frameloop": "always"
+      }
+    ],
+    "teacherPlayback": true,
+    "exports": {
+      "csvMs": 0.09999999776482582,
+      "csvBytes": 2025,
+      "qrMs": 43.900000002235174,
+      "qrVersion": 24,
+      "savedSessions": 18
+    },
+    "reviewHasCanvas": false
+  },
+  "renderer": {
+    "vendor": "WebKit",
+    "renderer": "WebKit WebGL"
+  },
+  "observationLimit": "Embedded preview stays near 1 RAF/s despite visible document. Do not infer mobile FPS or reliable CPU/GPU percentiles.",
+  "profile": "legacy: DPR cap 1.5, 512 shadows, original shells"
+}

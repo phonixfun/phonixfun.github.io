@@ -8,7 +8,7 @@ Implemented 2026-11-01: contracts, local data, registration, and credits from T0
 
 Main menu → theme → two-player registration → board. Both players supply their name, school, and grade/class. Fields allow Unicode names; trimmed limits are 100/160/30 characters respectively. Player two can copy player one's school/class and edit either field. The game starts only after validated vocabulary and the roster/session transaction are saved. Names and seat numbers appear on the corresponding board sides and the active pronunciation prompt.
 
-The most recently registered roster prefills the next registration. Each new game creates new identities, even when both names match. The **Sesi tersimpan** menu lists saved rosters after reload without requiring registration. At this phase it is a roster/history view, not a resume-game or teacher-playback interface.
+New registrations now start empty, with example placeholders for name, school, and class. A follow-up correction removed automatic reuse of the last saved roster; saved sessions still retain their registered participants. Each new game creates new identities, even when both names match. The **Sesi tersimpan** menu lists saved rosters after reload without requiring registration. At this phase it is a roster/history view, not a resume-game or teacher-playback interface.
 
 Credits remain accessible from the main menu and show Founder **Depi Prihamdani**, Developer **Kronoxis**, and Translator **Acesteels**.
 

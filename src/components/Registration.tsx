@@ -35,9 +35,8 @@ export function Registration({ theme, onBack, onComplete }: RegistrationProps) {
         loadVocabulary(assetPath("/data/words.json"), controller.signal)
             .then(loaded => { if (active) setCatalog(loaded); })
             .catch(() => { if (active) setLoadErrors(current => ({ ...current, vocabulary: text.vocabularyError })); });
-        repository.getLastRegistration().then(last => {
+        repository.initialize().then(() => {
             if (!active) return;
-            if (last) setPlayers(last.participants.map(({ name, schoolName, gradeLevel }) => ({ name, schoolName, gradeLevel })) as Pair<PlayerInput>);
             setStorageReady(true);
         }).catch(() => { if (active) setLoadErrors(current => ({ ...current, storage: text.storageError })); });
         return () => { active = false; mounted.current = false; controller.abort(); };
@@ -80,7 +79,7 @@ export function Registration({ theme, onBack, onComplete }: RegistrationProps) {
                     {(Object.keys(PLAYER_FIELD_LIMITS) as (keyof PlayerInput)[]).map(field => <label key={field} htmlFor={`player-${seat}-${field}`}>
                         {text[field]}
                         <input id={`player-${seat}-${field}`} name={`player-${seat}-${field}`} required maxLength={PLAYER_FIELD_LIMITS[field]}
-                            autoComplete="off" value={players[seat][field]} onChange={event => updatePlayer(seat, field, event.target.value)} />
+                            autoComplete="off" placeholder={text.placeholders[field]} value={players[seat][field]} onChange={event => updatePlayer(seat, field, event.target.value)} />
                     </label>)}
                     {seat === 1 && <button className={styles.copy} type="button" onClick={() => setPlayers(current => [current[0], { ...current[1], schoolName: current[0].schoolName, gradeLevel: current[0].gradeLevel }])}>{text.copySchool}</button>}
                 </fieldset>)}

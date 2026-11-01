@@ -100,6 +100,9 @@ export class LocalRepository {
         return this.opening;
     }
 
+    /** Prepare local storage without loading another session's participants. */
+    async initialize(): Promise<void> { await this.open(); }
+
     async close(): Promise<void> {
         const opening = this.opening;
         this.opening = undefined;

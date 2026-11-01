@@ -19,11 +19,13 @@ function Pit({ seat, pit }: { seat: Seat; pit: number }) {
         event.stopPropagation(); const start = down.current; down.current = null;
         if (enabled && start?.id === event.pointerId && Math.hypot(event.clientX - start.x, event.clientY - start.y) <= 8) void controller.select(seat, pit);
     }
-    return <mesh position={[position.x, 0.0316, position.z]}
+    // Invisible meshes remain raycastable, but the renderer skips their draw call.
+    // The circle keeps the old cylinder's top surface height (0.0316 + 0.001).
+    return <mesh visible={selected || (hover && enabled)} position={[position.x, 0.0326, position.z]} rotation-x={-Math.PI / 2}
         onPointerEnter={() => setHover(true)} onPointerLeave={() => { setHover(false); down.current = null; }}
         onPointerDown={event => { event.stopPropagation(); if (enabled) down.current = { id: event.pointerId, x: event.clientX, y: event.clientY }; }}
         onPointerUp={release} onPointerCancel={() => { down.current = null; }}>
-        <cylinderGeometry args={[0.028, 0.028, 0.002, 24]} />
+        <circleGeometry args={[0.028, 24]} />
         <meshBasicMaterial color={selected ? "#ffda76" : "#92e6ad"} transparent opacity={selected ? 0.65 : hover && enabled ? 0.3 : 0} depthWrite={false} />
     </mesh>;
 }

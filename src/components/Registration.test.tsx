@@ -33,7 +33,7 @@ beforeEach(() => {
     host = document.createElement("div"); document.body.appendChild(host); root = createRoot(host);
     completed = jest.fn();
     jest.spyOn(vocabulary, "loadVocabulary").mockResolvedValue(catalog());
-    jest.spyOn(repository, "getLastRegistration").mockResolvedValue(null);
+    jest.spyOn(repository, "initialize").mockResolvedValue(undefined);
     jest.spyOn(repository, "createSession").mockResolvedValue(undefined);
 });
 afterEach(async () => { await act(async () => { root.unmount(); }); host.remove(); jest.restoreAllMocks(); });
@@ -78,12 +78,18 @@ it("shows retry on vocabulary failure and ignores an obsolete theme response", a
     expect(saved.session.themeId).toBe("3"); expect(saved.session.vocabularyVersion).toBe("test");
 });
 
-it("prefills the saved roster but creates new participant identities", async () => {
+it("starts empty despite a saved roster and requires input instead of placeholder examples", async () => {
     let id = 0;
     const old = createSession(catalog(), "1", [student, student], { id: () => `old-${++id}` });
     jest.spyOn(repository, "getLastRegistration").mockResolvedValue(old);
     await render();
-    expect(host.querySelector<HTMLInputElement>("#player-0-name")!.value).toBe("Déwi");
+    expect(repository.getLastRegistration).not.toHaveBeenCalled();
+    for (const input of Array.from(host.querySelectorAll("input"))) {
+        expect(input.value).toBe("");
+        expect(input.placeholder).toMatch(/^Contoh: /);
+    }
+    expect(button().disabled).toBe(true);
+    await fillPlayers();
     await submit();
     const saved = completed.mock.calls[0][0] as SessionBundle;
     expect(saved.session.id).not.toBe(old.session.id);
@@ -100,12 +106,12 @@ it("does not start a game after registration has unmounted during a save", async
 });
 
 it("keeps database readiness separate from vocabulary readiness", async () => {
-    let ready!: (value: null) => void;
-    jest.spyOn(repository, "getLastRegistration").mockReturnValue(new Promise(resolve => { ready = resolve; }));
+    let ready!: () => void;
+    jest.spyOn(repository, "initialize").mockReturnValue(new Promise<void>(resolve => { ready = resolve; }));
     await render();
     expect(host.textContent).toContain("Menyiapkan penyimpanan lokal");
     expect(host.textContent).not.toContain("Memuat kosakata");
     expect(host.querySelector("fieldset")!.disabled).toBe(true);
-    await act(async () => { ready(null); });
+    await act(async () => { ready(); });
     expect(host.querySelector("fieldset")!.disabled).toBe(false);
 });

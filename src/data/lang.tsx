@@ -38,6 +38,7 @@ export type Translation = Readonly<{
         title: string; description: string; back: string; continue: string; start: string;
         playerOne: string; playerTwo: string; seatOne: string; seatTwo: string;
         name: string; schoolName: string; gradeLevel: string; copySchool: string;
+        placeholders: { name: string; schoolName: string; gradeLevel: string };
         loadingVocabulary: string; loadingStorage: string; vocabularyError: string; storageError: string;
         loading: string; saving: string; retry: string; loadError: string; saveError: string; storageFull: string;
         localNotice: string; savedSessions: string; noSessions: string; theme: string; words: string;
@@ -89,6 +90,7 @@ export const translations: Record<Key, Translation> = {
             playerOne: "Pemain 1", playerTwo: "Pemain 2",
             seatOne: "Duduk di sisi bawah papan.", seatTwo: "Duduk di sisi atas papan, berhadapan dengan pemain 1.",
             name: "Nama", schoolName: "Nama sekolah", gradeLevel: "Kelas",
+            placeholders: { name: "Contoh: Siti", schoolName: "Contoh: SD Merdeka", gradeLevel: "Contoh: 4A" },
             copySchool: "Salin sekolah dan kelas pemain 1",
             loadingVocabulary: "Memuat kosakata...", loadingStorage: "Menyiapkan penyimpanan lokal...",
             vocabularyError: "Kosakata belum tersedia. Periksa koneksi, lalu coba lagi.",

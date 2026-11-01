@@ -15,6 +15,7 @@ yarn lint
 yarn test --runInBand
 yarn test:build
 yarn gltf:check
+yarn shell:check
 yarn build:check
 yarn bundle:report
 ```
@@ -44,6 +45,14 @@ No Git commit or push happens automatically. Inspect the worktree diff before pu
 `yarn gltf` regenerates the active static GameBoard wrapper from the template and named mesh definition in `gltf.node.js`; `yarn gltf:check` verifies the wrapper and GLB node name without writing. Add explicit definitions for future static wrappers. ShellPresentation directly validates the `LP_Shell` geometry. GLTF materials are never overridden in a shared cached dictionary.
 
 The runtime currently uses ordinary image textures. The obsolete KTX2 script and dormant loader path were removed. If compression is introduced after profiling, supply/configure its decoder assets and add device coverage at that time.
+
+`yarn shell:build` regenerates `public/meshes/Shell.mobile.glb` from the original shell with the pinned development-only Draco/meshoptimizer tools. `yarn shell:check` verifies deterministic output. The fixed Balanced renderer uses this smaller mesh; the original remains the source for regeneration. The normal map, UVs, instancing, and original asset attribution remain.
+
+## Performance fixture
+
+`yarn perf:serve candidate 3004` builds a minified production-mode fixture and serves it on localhost. Open the printed URL and choose **Run measurements**. The fixture uses the actual renderer, UI, session controller, recorder, and repository, with synthetic students/audio on its own origin. It never requests a microphone. Tests/controls are excluded from the product build; compilation output is under ignored `node_modules/.cache/phase5-*`.
+
+The page prints JSON containing renderer submissions, CPU submission time, recording/encoding checks, pause/resume, capture/sweep/replay, and assessment/export checks. Capture the JSON from the visible results panel. A separate label/port keeps before/after bundles and storage independent. Do not run compilation concurrently with timing measurements. Use a normal foreground browser: the available embedded preview is capped near one animation frame per second even while visible, so its interval/CPU percentiles are diagnostic only, not phone FPS evidence. See [Phase 5](PHASE_5.md) for the recorded comparison and pending physical-device validation.
 
 ## Known toolchain notices
 

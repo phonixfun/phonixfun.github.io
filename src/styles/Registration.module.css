@@ -21,6 +21,7 @@
 .seat { color: #c4d4c7; font-size: 16px; }
 .screen label { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
 .screen input { width: 100%; min-height: 44px; font-family: system-ui, sans-serif; font-size: 17px; padding: 10px 12px; border-radius: 8px; border: 1px solid #a9bdae; color: #132b24; background: #fff; }
+.screen input::placeholder { color: #64746b; opacity: 1; }
 .screen .copy { margin-top: 14px; background: transparent; color: #edf2df; font-size: 15px; }
 .footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 24px; padding-bottom: 16px; }
 .footer p { color: #c4d4c7; font-size: 16px; max-width: 540px; }

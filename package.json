@@ -5,8 +5,6 @@
   "dependencies": {
     "@react-three/drei": "^9.114.2",
     "@react-three/fiber": "^8.17.9",
-    "@react-three/rapier": "^1.5.0",
-    "camera-controls": "^2.9.0",
     "fflate": "0.8.3",
     "qrcode": "1.5.4",
     "react": "^18.3.1",
@@ -24,8 +22,10 @@
     "@types/react": "^18.0.0",
     "@types/react-dom": "^18.0.0",
     "@types/three": "^0.174.0",
+    "draco3d": "1.5.7",
     "fake-indexeddb": "6.2.7",
     "jsqr": "1.4.0",
+    "meshoptimizer": "0.18.1",
     "react-app-alias": "^2.2.2",
     "typescript": "^5.8.3"
   },
@@ -39,7 +39,10 @@
     "build:check": "craco build",
     "test:build": "node tests/build.test.cjs",
     "gltf:check": "node gltf.node.js --check",
-    "bundle:report": "node scripts/bundle-report.cjs"
+    "bundle:report": "node scripts/bundle-report.cjs",
+    "shell:build": "node scripts/simplify-shell.cjs",
+    "shell:check": "node scripts/simplify-shell.cjs --check",
+    "perf:serve": "node tests/browser/run-performance.cjs"
   },
   "eslintConfig": {
     "extends": [

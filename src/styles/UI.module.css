@@ -1,8 +1,8 @@
 .ui { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
 .menu { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: safe center; overflow-y: auto; padding: max(90px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(64px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); gap: 16px; }
 .menu h3 { font-size: clamp(30px, 5vw, 48px); margin: 0 0 12px; text-align: center; }
-.blur { position: absolute; inset: 0; backdrop-filter: blur(5px); pointer-events: auto; transition: backdrop-filter .5s ease; }
-.blur.strong { backdrop-filter: blur(30px); }.blur.off { backdrop-filter: none; pointer-events: none; }
+.blur { position: absolute; inset: 0; background: rgb(12 31 23 / 60%); pointer-events: auto; }
+.blur.strong { background: rgb(12 31 23 / 78%); }.blur.off { background: transparent; pointer-events: none; }
 .buttons { width: min(100%, 1040px); max-width: 100%; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
 .controls { display: flex; justify-content: center; margin-top: 20px; width: 100%; }
 .button { background: transparent; color: inherit; font-size: inherit; flex-shrink: 0; border: 1px solid #a8beaf; border-radius: 70px; width: min(400px, 100%); min-height: 70px; padding: 10px 24px; max-width: 100%; white-space: normal; display: flex; align-items: center; justify-content: center; pointer-events: auto; cursor: pointer; transition: opacity .25s ease, background-color .25s ease; }
