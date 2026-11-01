@@ -58,66 +58,66 @@ export function GuideIllustration({ step, label }: { step: GuideStepId; label: s
         <path d="M41 92Q13 64 32 49Q58 55 41 92M470 238Q503 209 509 232Q500 253 470 253" fill="#b4cba0" />
         <path d="M470 68v18M461 77h18M54 260v14M47 267h14" stroke="#c99a41" strokeWidth="3" strokeLinecap="round" />
         {step === "prepare" && <>
-            <text x="260" y="34" textAnchor="middle" className={styles.drawingSmall}>{t("Contoh")}</text>
-            {[{ x: 66, name: "Rani", color: "#eda764" }, { x: 286, name: "Bima", color: "#89b6a2" }].map(player => <g key={player.name} transform={`translate(${player.x} 48)`}>
+            <text x="260" y="34" textAnchor="middle" className={styles.drawingSmall}>{t("guide.example")}</text>
+            {[{ x: 66, name: t("guide.firstName"), color: "#eda764" }, { x: 286, name: t("guide.secondName"), color: "#89b6a2" }].map(player => <g key={player.name} transform={`translate(${player.x} 48)`}>
                 <rect x="3" y="6" width="174" height="246" rx="22" fill="#cbd4ad" />
                 <rect width="174" height="246" rx="22" fill="#fffcf0" stroke="#cdb88d" strokeWidth="2" />
                 <path d="M0 22Q0 0 22 0H152Q174 0 174 22V93H0Z" fill={player.color} />
                 <Child x={87} y={53} shirt={player.color} scale={0.62} />
                 <text x="87" y="127" textAnchor="middle" className={styles.drawingName}>{player.name}</text>
                 <path d="M24 143H150" stroke="#dcd8bf" strokeWidth="2" />
-                <text x="24" y="171" className={styles.drawingSmall}>{t("Sekolah")}</text>
+                <text x="24" y="171" className={styles.drawingSmall}>{t("common.school")}</text>
                 <path d="M24 184H147" stroke="#b1bf9c" strokeWidth="4" strokeLinecap="round" />
-                <text x="24" y="216" className={styles.drawingSmall}>{t("Kelas")}</text>
+                <text x="24" y="216" className={styles.drawingSmall}>{t("common.grade")}</text>
                 <path d="M89 213H147" stroke="#b1bf9c" strokeWidth="4" strokeLinecap="round" />
             </g>)}
         </>}
         {step === "seats" && <>
-            <text x="83" y="42" className={styles.drawingSmall}>{t("Contoh")}</text>
+            <text x="83" y="42" className={styles.drawingSmall}>{t("guide.example")}</text>
             <g transform="translate(52 48) scale(.8)"><Board /></g>
             <Child x={265} y={49} shirt="#89b6a2" scale={0.66} />
             <Child x={265} y={279} shirt="#eda764" scale={0.66} />
             <rect x="323" y="26" width="147" height="37" rx="18" fill="#d0dfc7" />
-            <text x="396" y="51" textAnchor="middle" className={styles.drawingLabel}>Bima</text>
+            <text x="396" y="51" textAnchor="middle" className={styles.drawingLabel}>{t("guide.secondName")}</text>
             <path d="M312 49H300M313 279H300" stroke="#7e956c" strokeWidth="3" strokeLinecap="round" />
             <rect x="323" y="259" width="147" height="37" rx="18" fill="#f8d5a4" />
-            <text x="396" y="284" textAnchor="middle" className={styles.drawingLabel}>Rani</text>
+            <text x="396" y="284" textAnchor="middle" className={styles.drawingLabel}>{t("guide.firstName")}</text>
         </>}
         {step === "choose" && <>
             <rect x="164" y="28" width="192" height="38" rx="19" fill="#f7d277" />
-            <text x="260" y="54" textAnchor="middle" className={styles.drawingLabel}>{t("Giliranmu!")}</text>
+            <text x="260" y="54" textAnchor="middle" className={styles.drawingLabel}>{t("guide.yourTurn")}</text>
             <Board highlight />
             <g stroke="#815239" strokeWidth="3" strokeLinejoin="round">
                 <path d="M266 293l-24-32q-9-16 3-18q5 0 12 9v-42q0-14 12-14q9 0 9 13v24q11-8 17 4q12-3 16 9q14-2 16 12l-2 35Z" fill="#edba8e" />
                 <path d="M267 293h58v24h-58Z" fill="#e8a464" />
             </g>
             <rect x="354" y="270" width="149" height="44" rx="22" fill="#30674e" />
-            <text x="428" y="299" textAnchor="middle" className={styles.drawingButton}>{t("Konfirmasi")}</text>
+            <text x="428" y="299" textAnchor="middle" className={styles.drawingButton}>{t("common.confirm")}</text>
         </>}
         {step === "listen" && <>
             <Child x={122} y={174} shirt="#eda764" scale={1.55} />
             <path d="M61 173V151Q61 87 122 87Q184 87 184 151V173" fill="none" stroke="#426e58" strokeWidth="12" strokeLinecap="round" />
             <rect x="52" y="153" width="21" height="41" rx="10" fill="#426e58" /><rect x="173" y="153" width="21" height="41" rx="10" fill="#426e58" />
             <path d="M241 63H445Q467 63 467 85V175Q467 197 445 197H260L226 216L234 187Q219 181 219 164V85Q219 63 241 63Z" fill="#fffdf2" stroke="#cdb88d" strokeWidth="2" />
-            <text x="343" y="103" textAnchor="middle" className={styles.drawingSmall}>{t("Contoh kata")}</text>
-            <text x="343" y="158" textAnchor="middle" className={styles.word}>Going</text>
+            <text x="343" y="103" textAnchor="middle" className={styles.drawingSmall}>{t("guide.exampleWordLabel")}</text>
+            <text x="343" y="158" textAnchor="middle" className={styles.word}>{t("guide.exampleWord")}</text>
             <rect x="223" y="237" width="264" height="50" rx="25" fill="#30674e" />
             <g color="#ffedb5"><Speaker x={252} y={262} /></g>
-            <text x="374" y="269" textAnchor="middle" className={styles.drawingButton}>{t("Dengarkan contoh")}</text>
+            <text x="374" y="269" textAnchor="middle" className={styles.drawingButton}>{t("recording.listenExample")}</text>
         </>}
         {step === "record" && <>
             <Child x={119} y={185} shirt="#eda764" scale={1.5} speaking />
             <path d="M178 166Q194 177 178 188M192 155Q221 177 192 199" fill="none" stroke="#c78f45" strokeWidth="4" strokeLinecap="round" />
             <rect x="226" y="39" width="260" height="66" rx="23" fill="#fffcf1" stroke="#cdb88d" strokeWidth="2" />
-            <text x="356" y="83" textAnchor="middle" className={styles.word}>Going</text>
+            <text x="356" y="83" textAnchor="middle" className={styles.word}>{t("guide.exampleWord")}</text>
             {[3, 2, 1].map((n, i) => <g key={n}><circle cx={267 + i * 83} cy="159" r="30" fill={n === 3 ? "#f3ce72" : "#fffcf0"} stroke="#cdb88d" strokeWidth="2" />
                 <text x={267 + i * 83} y="171" textAnchor="middle" className={styles.timerDigit}>{n}</text>
                 {i < 2 && <path d={`M${305 + i * 83} 155l6 5-6 5`} fill="none" stroke="#879a6d" strokeWidth="2" />}
             </g>)}
-            <text x="350" y="212" textAnchor="middle" className={styles.drawingSmall}>{t("Contoh: 3 detik")}</text>
+            <text x="350" y="212" textAnchor="middle" className={styles.drawingSmall}>{t("guide.exampleDuration")}</text>
             <rect x="256" y="238" width="188" height="56" rx="28" fill="#a73c34" />
             <circle cx="290" cy="266" r="9" fill="#fff1dc" />
-            <text x="366" y="276" textAnchor="middle" className={styles.drawingButton}>{t("Rekam")}</text>
+            <text x="366" y="276" textAnchor="middle" className={styles.drawingButton}>{t("guide.recordButton")}</text>
         </>}
         {step === "finish" && <>
             <ellipse cx="155" cy="252" rx="101" ry="18" fill="#cbd4ad" />

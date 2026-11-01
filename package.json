@@ -42,7 +42,8 @@
     "bundle:report": "node scripts/bundle-report.cjs",
     "shell:build": "node scripts/simplify-shell.cjs",
     "shell:check": "node scripts/simplify-shell.cjs --check",
-    "perf:serve": "node tests/browser/run-performance.cjs"
+    "perf:serve": "node tests/browser/run-performance.cjs",
+    "translations:check": "node scripts/check-translations.cjs"
   },
   "eslintConfig": {
     "extends": [

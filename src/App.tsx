@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import "@styles/globals.css";
 import { UI } from "@components/UI";
-import { LangContextProvider, useText } from "@contexts/LangContext";
+import { useText } from "@contexts/LangContext";
 import { GraphicsContext } from "./contexts/GraphicsContext";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { useStore } from "./utils/useStore";
@@ -10,7 +10,7 @@ import { recorder, useRecorder } from "./recording/client";
 import styles from "./styles/Loading.module.css";
 
 let graphicsModule: typeof import("./components/Game") | undefined;
-export default function App() { return <LangContextProvider><Application /></LangContextProvider>; }
+export default function App() { return <Application />; }
 function Application() {
     const { scene } = useStore(), view = useSession(), t = useText();
     const [attempt, setAttempt] = useState(0), [readyKey, setReadyKey] = useState(""), [failedKey, setFailedKey] = useState("");
@@ -52,7 +52,7 @@ function Application() {
         </ErrorBoundary>}
         <UI />
         {showNotice && <aside ref={noticeRef} className={required && (!ready || failed) ? styles.blocking : styles.notice} aria-live="polite">
-            <div><p role={failed ? "alert" : "status"}>{failed ? t("Papan belum dapat dimuat. Periksa koneksi atau dukungan grafis perangkat, lalu coba lagi.") : readyKey !== sceneKey ? t("Menyiapkan papan, tekstur, dan gerakan…") : t("Latar hutan tidak tersedia. Permainan tetap dapat dilanjutkan dengan pencahayaan sederhana.")}</p>
+            <div><p role={failed ? "alert" : "status"}>{failed ? t("graphics.loadError") : readyKey !== sceneKey ? t("graphics.loading") : t("graphics.environmentFallback")}</p>
                 {(failed || environmentWarning) && <GraphicsRetry busy={view.busy} onRetry={retry} />}
             </div>
         </aside>}
@@ -60,5 +60,5 @@ function Application() {
 }
 function GraphicsRetry({ busy, onRetry }: { busy: boolean; onRetry: () => void }) {
     const capture = useRecorder(), t = useText();
-    return <button disabled={busy || ["preparing", "recording", "finalizing", "saving"].includes(capture.phase)} onClick={onRetry}>{t("Coba muat grafis lagi")}</button>;
+    return <button disabled={busy || ["preparing", "recording", "finalizing", "saving"].includes(capture.phase)} onClick={onRetry}>{t("graphics.retry")}</button>;
 }

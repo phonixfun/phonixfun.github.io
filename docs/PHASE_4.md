@@ -12,7 +12,7 @@ A separate teacher section has three short steps and a visual 0–2 rubric. Reco
 
 The child-focused revision was checked in the browser at desktop size, 390 × 844 portrait, and 844 × 390 landscape. All six illustrations, step shortcuts, keyboard paging, teacher links/details, and return to menu were checked. TypeScript, lint, and the production build pass. No physical-device check was added by this revision.
 
-The language provider validates query/saved keys with own-property checks, tolerates denied localStorage access, publishes an immutable context value, and updates document language metadata. New gameplay, recording, grading, history, export, guide, and loading messages use the Indonesian catalog in `src/data/messages.id.json`. Source messages are translation keys, with plain-text interpolation. The existing registration/menu vocabulary remains in `src/data/lang.tsx`; no extra language was added. Service diagnostics use the currently shipped Indonesian locale.
+The language provider validates query/saved keys with own-property checks, tolerates denied localStorage access, and updates document language metadata. A follow-up consolidation moved all authored interface text into `src/data/locales/id.json`, with stable English keys, named plain-text placeholders, and a shared locale for React, service messages, loading screens, dates, and the QR receiver. Menus, registration, and guide data use the same catalog. See [the translator guide](TRANSLATING.md) for editing and validation; no extra language was added.
 
 ### Loading and resources
 

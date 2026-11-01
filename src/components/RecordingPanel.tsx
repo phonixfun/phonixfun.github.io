@@ -21,21 +21,21 @@ export function RecordingPanel({ prompt, name, seat }: { prompt: Prompt; name: s
         speech.lang = "en-GB"; speech.onend = speech.onerror = () => setExample(false);
         utterance.current = speech; setExample(true); speechSynthesis.speak(speech);
     }
-    return <section className={`${styles.recordPanel} ${seat === 1 ? styles.flip : ""}`} aria-label={t("Rekaman {value1}", { value1: name })}>
-        <p className={styles.name}>{name}{" "}{t("· Pemain")}{" "}{seat + 1}</p>
+    return <section className={`${styles.recordPanel} ${seat === 1 ? styles.flip : ""}`} aria-label={t("recording.playerLabel", { playerName: name })}>
+        <p className={styles.name}>{t("common.playerSeat", { playerName: name, playerNumber: seat + 1 })}</p>
         <h1>{prompt.text}</h1>
-        <p>{t("Ucapkan kata atau kalimat ini setelah menekan Rekam. Waktu:")}{" "}{prompt.durationSeconds}{" "}{t("detik.")}</p>
-        <div className={styles.countdown} role="timer" aria-live="off" aria-label={t("Sisa waktu rekaman")}>
-            {capture.phase === "recording" ? t("{value1} detik", { value1: capture.remaining }) : capture.phase === "preparing" ? t("Menyiapkan mikrofon…") :
-                capture.phase === "finalizing" ? t("Menyelesaikan rekaman…") : capture.phase === "saving" ? t("Menyimpan rekaman…") : ""}
+        <p>{t("recording.instructions", { seconds: prompt.durationSeconds })}</p>
+        <div className={styles.countdown} role="timer" aria-live="off" aria-label={t("recording.remainingLabel")}>
+            {capture.phase === "recording" ? t("recording.seconds", { seconds: capture.remaining }) : capture.phase === "preparing" ? t("recording.preparing") :
+                capture.phase === "finalizing" ? t("recording.finalizing") : capture.phase === "saving" ? t("recording.saving") : ""}
         </div>
-        <p className="sr-only" role="status">{capture.phase === "recording" ? t("Rekaman dimulai. Ucapkan teks selama {value1} detik.", { value1: prompt.durationSeconds }) : capture.phase === "ready" ? t("Mikrofon siap. Tekan Rekam ketika siap.") : capture.phase === "saving" ? t("Menyimpan rekaman…") : capture.phase === "finalizing" ? t("Menyelesaikan rekaman…") : ""}</p>
+        <p className="sr-only" role="status">{capture.phase === "recording" ? t("recording.startedAnnouncement", { seconds: prompt.durationSeconds }) : capture.phase === "ready" ? t("recording.readyAnnouncement") : capture.phase === "saving" ? t("recording.saving") : capture.phase === "finalizing" ? t("recording.finalizing") : ""}</p>
         {capture.error && <p className={styles.error} role="alert">{capture.error}</p>}
         <div className={styles.actions}>
-            {capture.retrySave ? <button onClick={() => void recorder.retrySave()}>{t("Coba simpan lagi")}</button> :
-                capture.phase === "ready" ? <button className={styles.primary} disabled={example} onClick={() => recorder.start(prompt)}>{t("● Rekam")}</button> :
-                !active && <button disabled={capture.phase === "preparing"} onClick={() => void recorder.prepare()}>{t("Aktifkan mikrofon")}</button>}
-            {typeof globalThis.speechSynthesis !== "undefined" && <button disabled={active || capture.phase === "preparing"} onClick={example ? () => { speechSynthesis.cancel(); setExample(false); } : listen}>{example ? t("Hentikan contoh") : t("Dengarkan contoh")}</button>}
+            {capture.retrySave ? <button onClick={() => void recorder.retrySave()}>{t("common.retrySave")}</button> :
+                capture.phase === "ready" ? <button className={styles.primary} disabled={example} onClick={() => recorder.start(prompt)}>{t("recording.start")}</button> :
+                !active && <button disabled={capture.phase === "preparing"} onClick={() => void recorder.prepare()}>{t("recording.enableMicrophone")}</button>}
+            {typeof globalThis.speechSynthesis !== "undefined" && <button disabled={active || capture.phase === "preparing"} onClick={example ? () => { speechSynthesis.cancel(); setExample(false); } : listen}>{example ? t("recording.stopExample") : t("recording.listenExample")}</button>}
         </div>
     </section>;
 }

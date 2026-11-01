@@ -8,11 +8,11 @@ export const emptyView = (): SessionView => ({ session: null, participants: null
 type Input = Parameters<LocalRepository["advance"]>[2];
 export function localError(error: unknown): string {
     if (error instanceof StorageError) {
-        if (error.code === "quota") return t("Penyimpanan penuh. Kosongkan ruang perangkat, lalu coba simpan lagi.");
-        if (error.code === "blocked") return t("Tutup tab Phonix Fun lainnya, lalu coba lagi.");
-        if (error.code === "conflict") return t("Sesi berubah di tab lain. Muat ulang sesi sebelum melanjutkan.");
+        if (error.code === "quota") return t("errors.storageFull");
+        if (error.code === "blocked") return t("errors.storageBlocked");
+        if (error.code === "conflict") return t("errors.sessionConflict");
     }
-    return t("Data belum berhasil dimuat atau disimpan. Coba lagi; rekaman yang sudah tersimpan tetap aman.");
+    return t("errors.sessionStorage");
 }
 
 /** Serializes input. Async work from a closed session cannot publish into another one. */
