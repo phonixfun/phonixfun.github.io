@@ -1,3 +1,4 @@
+import { text as t } from "../data/messages";
 import { Score } from "../session/model";
 import { LocalRepository, StorageError } from "../storage/repository";
 import { AssessmentSnapshot } from "./report";
@@ -7,11 +8,11 @@ export interface GradeView { data: AssessmentSnapshot | null; cells: Record<stri
 export const gradeKey = (playerId: string, itemId: string) => JSON.stringify([playerId, itemId]);
 export function assessmentError(error: unknown): string {
     if (error instanceof StorageError) {
-        if (error.code === "quota") return "Penyimpanan penuh. Nilai belum tersimpan; kosongkan ruang lalu coba lagi.";
-        if (error.code === "conflict") return "Data berubah di tab lain. Muat ulang data tersimpan sebelum melanjutkan.";
-        if (error.code === "missing") return "Sesi atau audio tidak ditemukan. Muat ulang data tersimpan.";
+        if (error.code === "quota") return t("Penyimpanan penuh. Nilai belum tersimpan; kosongkan ruang lalu coba lagi.");
+        if (error.code === "conflict") return t("Data berubah di tab lain. Muat ulang data tersimpan sebelum melanjutkan.");
+        if (error.code === "missing") return t("Sesi atau audio tidak ditemukan. Muat ulang data tersimpan.");
     }
-    return "Perubahan belum tersimpan. Tetap di halaman ini dan coba lagi.";
+    return t("Perubahan belum tersimpan. Tetap di halaman ini dan coba lagi.");
 }
 
 /** Coalesces rapid edits, serializes durable writes and never labels an older acknowledgement as the latest save. */

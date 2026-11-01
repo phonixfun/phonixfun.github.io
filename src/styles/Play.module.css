@@ -31,3 +31,13 @@
 .attempt { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 12px; }
 .attempt span { font-family: system-ui, sans-serif; font-size: 14px; }.attempt audio { max-width: 100%; }
 @media(max-height: 500px) { .recordPanel { padding: 10px 20px; max-height: calc(100dvh - 24px); width: min(550px, calc(100vw - 180px)); }.recordPanel p { font-size: 15px; margin: 4px 0; }.recordPanel h1 { font-size: 32px; }.side { bottom: 4px; }.sideTop { bottom: auto; top: 4px; }.side h2 { font-size: 18px; }.toolbar { flex-direction: column; } }
+
+.toolbar { top: max(12px, env(safe-area-inset-top)); left: max(12px, env(safe-area-inset-left)); }
+.side { bottom: max(12px, env(safe-area-inset-bottom)); }.sideTop { bottom: auto; top: max(12px, env(safe-area-inset-top)); }
+.hud .pauseButton { min-height: 0; }
+.pitControls { pointer-events: auto; font-size: 15px; margin: 6px auto; width: fit-content; max-width: 100%; }
+.pitControls summary { cursor: pointer; min-height: 44px; padding: 10px 12px; border: 1px solid #a8beaf; border-radius: 12px; background: #16372df5; }
+.pitControls > div { display: flex; flex-direction: row-reverse; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 8px; background: #16372df5; border-radius: 12px; }
+.hud .pitControls button { min-width: 44px; padding: 8px; }.pitControls button[aria-pressed="true"] { background: #ffda76; }
+.dialog::backdrop { background: #000b; }
+@media(max-height: 500px) { .side { bottom: max(4px, env(safe-area-inset-bottom)); }.sideTop { bottom: auto; top: max(4px, env(safe-area-inset-top)); }.side > p:not(.name) { font-size: 14px; }.side small { font-size: 12px; }.pitControls { margin: 2px auto; }.recordPanel { max-height: calc(100dvh - max(24px, env(safe-area-inset-top) + env(safe-area-inset-bottom))); } }

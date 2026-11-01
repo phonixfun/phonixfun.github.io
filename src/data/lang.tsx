@@ -1,5 +1,6 @@
-import { ModalProps } from "@components/Modal";
-import { Theme } from "@utils/Theme";
+import type { ReactElement } from "react";
+import type { Theme } from "@utils/Theme";
+type ModalProps = { title: string; content: ReactElement };
 
 type Key = "id";
 export type { Key as LangKey };
@@ -37,6 +38,7 @@ export type Translation = Readonly<{
         title: string; description: string; back: string; continue: string; start: string;
         playerOne: string; playerTwo: string; seatOne: string; seatTwo: string;
         name: string; schoolName: string; gradeLevel: string; copySchool: string;
+        loadingVocabulary: string; loadingStorage: string; vocabularyError: string; storageError: string;
         loading: string; saving: string; retry: string; loadError: string; saveError: string; storageFull: string;
         localNotice: string; savedSessions: string; noSessions: string; theme: string; words: string;
     };
@@ -88,6 +90,9 @@ export const translations: Record<Key, Translation> = {
             seatOne: "Duduk di sisi bawah papan.", seatTwo: "Duduk di sisi atas papan, berhadapan dengan pemain 1.",
             name: "Nama", schoolName: "Nama sekolah", gradeLevel: "Kelas",
             copySchool: "Salin sekolah dan kelas pemain 1",
+            loadingVocabulary: "Memuat kosakata...", loadingStorage: "Menyiapkan penyimpanan lokal...",
+            vocabularyError: "Kosakata belum tersedia. Periksa koneksi, lalu coba lagi.",
+            storageError: "Penyimpanan lokal belum tersedia. Periksa pengaturan peramban dan tutup tab Phonix Fun lainnya, lalu coba lagi.",
             loading: "Memuat kosakata dan data tersimpan…", saving: "Menyimpan…", retry: "Coba lagi",
             loadError: "Kosakata atau penyimpanan lokal belum tersedia. Periksa koneksi dan pengaturan peramban, lalu coba lagi.",
             saveError: "Data belum berhasil disimpan. Periksa isian dan penyimpanan perangkat, lalu coba lagi.",

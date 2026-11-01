@@ -4,14 +4,16 @@ import { Seat } from "../../game/model";
 import { canSelect } from "../../game/rules";
 import { placePosition } from "../../game/presentation";
 import { controller, useSession } from "../../session/client";
+import { useGraphics } from "../../contexts/GraphicsContext";
 
 export function PitTargets() { return <>{([0, 1] as const).flatMap(seat => Array.from({ length: 7 }, (_, pit) => <Pit key={`${seat}-${pit}`} seat={seat} pit={pit} />))}</>; }
 function Pit({ seat, pit }: { seat: Seat; pit: number }) {
     const view = useSession(), [hover, setHover] = useState(false);
+    const graphics = useGraphics();
     const down = useRef<{ id: number; x: number; y: number } | null>(null);
     const position = placePosition({ seat, pit });
     const board = view.session?.board;
-    const enabled = !!board && !view.busy && !view.paused && !view.error && canSelect(board, seat, pit);
+    const enabled = graphics.ready && !!board && !view.busy && !view.paused && !view.error && canSelect(board, seat, pit);
     const selected = board?.phase.kind === "selected" && board.activePlayer === seat && board.phase.pit === pit;
     function release(event: ThreeEvent<PointerEvent>) {
         event.stopPropagation(); const start = down.current; down.current = null;

@@ -98,3 +98,14 @@ it("does not start a game after registration has unmounted during a save", async
     await act(async () => { commit(); });
     expect(completed).not.toHaveBeenCalled();
 });
+
+it("keeps database readiness separate from vocabulary readiness", async () => {
+    let ready!: (value: null) => void;
+    jest.spyOn(repository, "getLastRegistration").mockReturnValue(new Promise(resolve => { ready = resolve; }));
+    await render();
+    expect(host.textContent).toContain("Menyiapkan penyimpanan lokal");
+    expect(host.textContent).not.toContain("Memuat kosakata");
+    expect(host.querySelector("fieldset")!.disabled).toBe(true);
+    await act(async () => { ready(null); });
+    expect(host.querySelector("fieldset")!.disabled).toBe(false);
+});

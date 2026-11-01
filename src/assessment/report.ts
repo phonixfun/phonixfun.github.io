@@ -1,3 +1,4 @@
+import { text as t } from "../data/messages";
 import { Assessment, assertScore, Participant, participantSeat, RecordingAttempt, SessionBundle } from "../session/model";
 import { isRecord, THEME_IDS, ThemeId, validateItems, ValidationError } from "../session/vocabulary";
 
@@ -19,11 +20,11 @@ export interface PlayerReport {
 export function createPlayerReport(snapshot: AssessmentSnapshot, playerId: string): PlayerReport {
     const { session, participants, attempts, grades } = snapshot;
     const seat = participantSeat(session, playerId), assessment = session.assessments[seat];
-    if (assessment.status !== "completed" || session.completedItems[seat].length !== session.vocabulary.length) throw new ValidationError("Selesaikan penilaian pemain ini terlebih dahulu.");
+    if (assessment.status !== "completed" || session.completedItems[seat].length !== session.vocabulary.length) throw new ValidationError(t("Selesaikan penilaian pemain ini terlebih dahulu."));
     const items = session.vocabulary.map(item => {
         const score = grades.find(grade => grade.playerId === playerId && grade.itemId === item.id)?.score;
         assertScore(score);
-        if (score === null) throw new ValidationError("Ada kata yang belum dinilai.");
+        if (score === null) throw new ValidationError(t("Ada kata yang belum dinilai."));
         return { ...item, score, attemptIds: attempts.filter(a => a.playerId === playerId && a.itemId === item.id).map(a => a.id) };
     });
     return {
@@ -39,15 +40,15 @@ export function validateReport(value: unknown): PlayerReport {
     if (!isRecord(value) || value.schemaVersion !== 1 || !Number.isSafeInteger(value.reportRevision) || (value.reportRevision as number) < 1 ||
         !text(value.sessionId, 100) || !text(value.sessionDate, 40) || !Number.isFinite(Date.parse(value.sessionDate)) ||
         !text(value.assessedAt, 40) || !Number.isFinite(Date.parse(value.assessedAt)) || !THEME_IDS.includes(value.themeId as ThemeId) ||
-        !text(value.vocabularyVersion, 100) || !isRecord(value.player) || !Array.isArray(value.items) || value.items.length > 1000) throw new ValidationError("Laporan tidak valid atau versinya belum didukung.");
+        !text(value.vocabularyVersion, 100) || !isRecord(value.player) || !Array.isArray(value.items) || value.items.length > 1000) throw new ValidationError(t("Laporan tidak valid atau versinya belum didukung."));
     const p = value.player;
-    if (!text(p.id, 100) || p.sessionId !== value.sessionId || (p.seat !== 0 && p.seat !== 1) || !text(p.name, 100) || !text(p.schoolName, 160) || !text(p.gradeLevel, 30)) throw new ValidationError("Identitas pemain tidak valid.");
+    if (!text(p.id, 100) || p.sessionId !== value.sessionId || (p.seat !== 0 && p.seat !== 1) || !text(p.name, 100) || !text(p.schoolName, 160) || !text(p.gradeLevel, 30)) throw new ValidationError(t("Identitas pemain tidak valid."));
     const vocabulary = validateItems(value.items);
     const allAttempts = new Set<string>();
     const items = vocabulary.map((item, index) => {
         const row = value.items as Record<string, unknown>[];
         const { score, attemptIds } = row[index]; assertScore(score);
-        if (score === null || !Array.isArray(attemptIds) || !attemptIds.length || attemptIds.length > 10000 || attemptIds.some(id => !text(id, 120) || allAttempts.has(id) || !allAttempts.add(id))) throw new ValidationError("Nilai atau rekaman laporan tidak valid.");
+        if (score === null || !Array.isArray(attemptIds) || !attemptIds.length || attemptIds.length > 10000 || attemptIds.some(id => !text(id, 120) || allAttempts.has(id) || !allAttempts.add(id))) throw new ValidationError(t("Nilai atau rekaman laporan tidak valid."));
         return { ...item, score, attemptIds: [...attemptIds] as string[] };
     });
     return { schemaVersion: 1, reportRevision: value.reportRevision as number, sessionId: value.sessionId, sessionDate: value.sessionDate, assessedAt: value.assessedAt,

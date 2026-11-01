@@ -1,3 +1,4 @@
+import { text as t } from "../data/messages";
 import { newId, Prompt, RecordingAttempt } from "../session/model";
 import { LocalRepository, RecordingInput } from "../storage/repository";
 import { localError } from "../session/controller";
@@ -67,18 +68,18 @@ export class RecordingService {
             stream.getAudioTracks().forEach(track => {
                 track.onended = () => {
                     if (generation !== this.generation) return;
-                    this.interrupt("Mikrofon terputus. Sambungkan kembali lalu rekam ulang.");
-                    if (!this.capture) this.publish({ phase: "error", error: "Mikrofon terputus. Aktifkan kembali mikrofon." });
+                    this.interrupt(t("Mikrofon terputus. Sambungkan kembali lalu rekam ulang."));
+                    if (!this.capture) this.publish({ phase: "error", error: t("Mikrofon terputus. Aktifkan kembali mikrofon.") });
                 };
-                track.onmute = () => { if (generation === this.generation) this.interrupt("Mikrofon terjeda. Rekam ulang setelah mikrofon aktif."); };
+                track.onmute = () => { if (generation === this.generation) this.interrupt(t("Mikrofon terjeda. Rekam ulang setelah mikrofon aktif.")); };
             });
             this.publish({ phase: "ready" });
         } catch (error) {
             if (generation !== this.generation) return;
             this.closeTracks();
             const name = (error as Error).name;
-            this.publish({ phase: "error", error: (error as Error).message === "unsupported" ? "Perekaman tidak tersedia. Buka melalui HTTPS di peramban yang mendukung mikrofon dan perekaman audio." :
-                name === "NotAllowedError" ? "Izin mikrofon ditolak. Izinkan mikrofon untuk situs ini, lalu coba lagi." : "Mikrofon tidak tersedia. Periksa sambungan dan izin mikrofon, lalu coba lagi." });
+            this.publish({ phase: "error", error: (error as Error).message === "unsupported" ? t("Perekaman tidak tersedia. Buka melalui HTTPS di peramban yang mendukung mikrofon dan perekaman audio.") :
+                name === "NotAllowedError" ? "Izin mikrofon ditolak. Izinkan mikrofon untuk situs ini, lalu coba lagi." : t("Mikrofon tidak tersedia. Periksa sambungan dan izin mikrofon, lalu coba lagi.") });
         }
     }
     start(prompt: Prompt): void {
@@ -90,17 +91,17 @@ export class RecordingService {
             const mimeType = AUDIO_TYPES.find(type => this.media.supports(type));
             try { recorder = this.media.create(this.stream!, { ...(mimeType ? { mimeType } : {}), audioBitsPerSecond: 32000 }); }
             catch { recorder = this.media.create(this.stream!, {}); }
-        } catch { this.publish({ phase: "error", error: "Format rekaman tidak didukung. Coba peramban lain atau aktifkan kembali mikrofon." }); return; }
+        } catch { this.publish({ phase: "error", error: t("Format rekaman tidak didukung. Coba peramban lain atau aktifkan kembali mikrofon.") }); return; }
         const capture: Capture = { recorder, prompt: { ...prompt }, id: newId(), generation: this.generation, chunks: [], bytes: 0,
             startedAt: this.media.date(), start: this.media.now(), issue: null, failed: false, done: false };
         this.capture = capture;
         recorder.ondataavailable = event => {
             if (capture.done || !event.data.size) return;
             capture.bytes += event.data.size;
-            if (capture.bytes > MAX_CLIP_BYTES) { capture.failed = true; capture.issue = "Rekaman terlalu besar. Coba lagi dengan peramban lain."; this.stop(capture); return; }
+            if (capture.bytes > MAX_CLIP_BYTES) { capture.failed = true; capture.issue = t("Rekaman terlalu besar. Coba lagi dengan peramban lain."); this.stop(capture); return; }
             capture.chunks.push(event.data);
         };
-        recorder.onerror = () => { capture.failed = true; capture.issue = "Perekaman gagal. Aktifkan kembali mikrofon lalu coba lagi."; this.stop(capture); };
+        recorder.onerror = () => { capture.failed = true; capture.issue = t("Perekaman gagal. Aktifkan kembali mikrofon lalu coba lagi."); this.stop(capture); };
         recorder.onstop = () => { void this.finish(capture); };
         this.publish({ phase: "recording", remaining: prompt.durationSeconds, error: null, retrySave: false, promptId: prompt.id });
         try {
@@ -112,7 +113,7 @@ export class RecordingService {
             capture.timer = setTimeout(() => this.stop(capture), Math.max(0, deadline - this.media.now()));
         } catch {
             capture.failed = true;
-            capture.issue = "Perekaman tidak dapat dimulai. Coba lagi.";
+            capture.issue = t("Perekaman tidak dapat dimulai. Coba lagi.");
             capture.stopAt = this.media.now(); void this.finish(capture);
         }
     }
@@ -121,29 +122,29 @@ export class RecordingService {
         if (capture.done || capture.stopAt !== undefined) return;
         capture.stopAt = this.media.now(); this.clearTimers(capture);
         if (capture.generation === this.generation) this.publish({ phase: "finalizing", remaining: 0 });
-        capture.watchdog = setTimeout(() => { capture.failed = true; capture.issue = "Penyelesaian rekaman terlalu lama. Aktifkan kembali mikrofon dan rekam ulang."; if (capture.generation === this.generation) this.closeTracks(); void this.finish(capture); }, FINALIZE_TIMEOUT_MS);
+        capture.watchdog = setTimeout(() => { capture.failed = true; capture.issue = t("Penyelesaian rekaman terlalu lama. Aktifkan kembali mikrofon dan rekam ulang."); if (capture.generation === this.generation) this.closeTracks(); void this.finish(capture); }, FINALIZE_TIMEOUT_MS);
         try { if (capture.recorder.state !== "inactive") capture.recorder.stop(); else void this.finish(capture); }
-        catch { capture.failed = true; capture.issue = "Rekaman tidak dapat diselesaikan. Rekam ulang."; void this.finish(capture); }
+        catch { capture.failed = true; capture.issue = t("Rekaman tidak dapat diselesaikan. Rekam ulang."); void this.finish(capture); }
     }
     private async finish(capture: Capture): Promise<void> {
         if (capture.done) return;
         capture.done = true; this.clearTimers(capture);
         capture.recorder.ondataavailable = null; capture.recorder.onstop = null; capture.recorder.onerror = null;
         if (this.capture === capture) this.capture = null;
-        if (capture.stopAt === undefined) capture.issue = "Rekaman berhenti sebelum waktunya. Rekam ulang.";
+        if (capture.stopAt === undefined) capture.issue = t("Rekaman berhenti sebelum waktunya. Rekam ulang.");
         const actualDurationMs = Math.max(0, (capture.stopAt ?? this.media.now()) - capture.start);
         const target = capture.prompt.durationSeconds * 1000;
-        if (actualDurationMs < target - 50 || actualDurationMs > target + MAX_OVERRUN_MS) capture.issue ??= "Waktu rekaman terganggu. Biarkan halaman tetap terbuka dan rekam ulang.";
+        if (actualDurationMs < target - 50 || actualDurationMs > target + MAX_OVERRUN_MS) capture.issue ??= t("Waktu rekaman terganggu. Biarkan halaman tetap terbuka dan rekam ulang.");
         const mimeType = capture.recorder.mimeType || capture.chunks.find(chunk => chunk.type)?.type || "";
         let blob: Blob | null = new Blob(capture.chunks, { type: mimeType });
         capture.chunks = [];
         if (!blob.size || !mimeType.startsWith("audio/") || capture.bytes > MAX_CLIP_BYTES) {
             if (!capture.issue) capture.failed = true;
-            blob = null; capture.issue ??= "Rekaman kosong atau formatnya tidak terbaca. Aktifkan kembali mikrofon lalu coba lagi.";
+            blob = null; capture.issue ??= t("Rekaman kosong atau formatnya tidak terbaca. Aktifkan kembali mikrofon lalu coba lagi.");
         }
         if (blob && !capture.issue) {
             try { await this.media.validate(blob, capture.prompt.durationSeconds); }
-            catch { capture.failed = true; capture.issue = "Audio tidak lengkap atau tidak dapat diputar. Aktifkan kembali mikrofon lalu rekam ulang."; }
+            catch { capture.failed = true; capture.issue = t("Audio tidak lengkap atau tidak dapat diputar. Aktifkan kembali mikrofon lalu rekam ulang."); }
         }
         const status: RecordingAttempt["status"] = capture.failed ? "failed" : capture.issue ? "interrupted" : "complete";
         const save: Save = { generation: capture.generation, sessionId: capture.prompt.sessionId, issue: capture.issue, blob,
@@ -165,7 +166,7 @@ export class RecordingService {
         } catch (error) { if (current()) this.publish({ phase: "error", error: localError(error), retrySave: true }); }
     }
     retrySave = async () => { if (this.pending && this.state.phase === "error") await this.save(this.pending); };
-    interrupt = (message = "Perekaman terjeda. Rekam ulang kata ini setelah melanjutkan.") => {
+    interrupt = (message = t("Perekaman terjeda. Rekam ulang kata ini setelah melanjutkan.")) => {
         if (this.capture && !this.capture.done) { this.capture.issue = message; this.stop(this.capture); }
         this.closeTracks(); this.media.cancelExample();
         if (this.state.phase === "preparing") { ++this.generation; this.publish(idle()); }

@@ -1,7 +1,7 @@
 import { useMemo, useRef } from "react";
 import { useGLTF } from "@react-three/drei";
 import { InstancedRigidBodies, RapierRigidBody, RigidBody, useBeforePhysicsStep } from "@react-three/rapier";
-import { Mesh } from "three";
+import { meshNode } from "../../utils/modelNode";
 import useM_Shell from "@materials/M_Shell";
 import { assetPath } from "@utils/Config";
 import { Raycast } from "@utils/Raycast";
@@ -13,7 +13,7 @@ import { boardPositions, motionDuration, motionPoint, Point, shellPosition } fro
 export function ShellPresentation({ session }: { session: Session }) {
     const bodies = useRef<RapierRigidBody[]>([]), hand = useRef<RapierRigidBody>(null);
     const gltf = useGLTF(assetPath("/meshes/Shell.glb"));
-    const geometry = (Object.values(gltf.nodes).find(node => node instanceof Mesh) as Mesh).geometry;
+    const geometry = meshNode(gltf.nodes, "LP_Shell").geometry;
     const material = useM_Shell();
     const initial = useRef(session);
     const ids = useMemo(() => [...initial.current.board.pits.flat(2), ...initial.current.board.stores.flat(), ...initial.current.board.hand].sort(), []);
@@ -57,7 +57,7 @@ export function ShellPresentation({ session }: { session: Session }) {
     });
     return <>
         <InstancedRigidBodies ref={bodies} instances={instances} type="kinematicPosition" colliders={false}>
-            <instancedMesh args={[geometry, material, ids.length]} castShadow receiveShadow raycast={Raycast.Disabled} />
+            <instancedMesh args={[geometry, material, ids.length]} dispose={null} castShadow receiveShadow raycast={Raycast.Disabled} />
         </InstancedRigidBodies>
         <RigidBody ref={hand} type="kinematicPosition" colliders={false}><group /></RigidBody>
     </>;

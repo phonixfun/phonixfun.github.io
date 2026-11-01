@@ -3,23 +3,20 @@
   "version": "1.0.0",
   "license": "ISC",
   "dependencies": {
-    "@dimforge/rapier3d-compat": "^0.14.0",
     "@react-three/drei": "^9.114.2",
     "@react-three/fiber": "^8.17.9",
     "@react-three/rapier": "^1.5.0",
     "camera-controls": "^2.9.0",
     "fflate": "0.8.3",
     "qrcode": "1.5.4",
-    "r3f-perf": "^7.2.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-scripts": "5.0.1",
-    "react-spring": "^10.0.3",
-    "react-use-measure": "^2.1.7",
     "three": "^0.174.0",
     "valtio": "2.1.5"
   },
   "devDependencies": {
+    "@babel/core": "7.28.0",
     "@babel/plugin-transform-private-property-in-object": "^7.27.1",
     "@craco/craco": "^7.1.0",
     "@types/node": "^16.7.13",
@@ -27,13 +24,9 @@
     "@types/react": "^18.0.0",
     "@types/react-dom": "^18.0.0",
     "@types/three": "^0.174.0",
-    "dotenv": "^16.5.0",
     "fake-indexeddb": "6.2.7",
-    "gltfjsx": "6.2.16",
     "jsqr": "1.4.0",
     "react-app-alias": "^2.2.2",
-    "regexp.escape": "^2.0.1",
-    "rimraf": "^6.0.1",
     "typescript": "^5.8.3"
   },
   "scripts": {
@@ -41,10 +34,12 @@
     "build": "node build.node.js",
     "lint": "eslint src",
     "gltf": "node gltf.node.js",
-    "ktx2": "node ktx2.node.js",
     "test": "react-scripts test --watchAll=false",
     "typecheck": "tsc --noEmit",
-    "build:check": "craco build"
+    "build:check": "craco build",
+    "test:build": "node tests/build.test.cjs",
+    "gltf:check": "node gltf.node.js --check",
+    "bundle:report": "node scripts/bundle-report.cjs"
   },
   "eslintConfig": {
     "extends": [
@@ -57,7 +52,8 @@
       "^@contexts/(.*)$": "<rootDir>/src/contexts/$1",
       "^@utils/(.*)$": "<rootDir>/src/utils/$1",
       "^@styles/(.*)$": "<rootDir>/src/styles/$1",
-      "^@data/(.*)$": "<rootDir>/src/data/$1"
+      "^@data/(.*)$": "<rootDir>/src/data/$1",
+      "^@components/(.*)$": "<rootDir>/src/components/$1"
     }
   },
   "browserslist": {
@@ -71,5 +67,6 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  }
+  },
+  "packageManager": "yarn@4.9.4"
 }

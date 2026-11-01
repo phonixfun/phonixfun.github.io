@@ -1,0 +1,85 @@
+{
+  "measuredAt": "2026-11-01T18:57:35.977Z",
+  "entryGzipBytes": 47408,
+  "totalJsGzipBytes": 1157766,
+  "chunks": [
+    {
+      "file": "static/js/173.8fc0417a.chunk.js",
+      "bytes": 3117965,
+      "gzipBytes": 1042358,
+      "entry": false
+    },
+    {
+      "file": "static/js/main.79b87f40.js",
+      "bytes": 145389,
+      "gzipBytes": 47408,
+      "entry": true
+    },
+    {
+      "file": "static/js/492.04a95c2c.chunk.js",
+      "bytes": 59052,
+      "gzipBytes": 17956,
+      "entry": false
+    },
+    {
+      "file": "static/js/996.8a1c9792.chunk.js",
+      "bytes": 37457,
+      "gzipBytes": 9741,
+      "entry": false
+    },
+    {
+      "file": "static/js/970.f674ad66.chunk.js",
+      "bytes": 24363,
+      "gzipBytes": 9123,
+      "entry": false
+    },
+    {
+      "file": "static/js/167.bf55551a.chunk.js",
+      "bytes": 21330,
+      "gzipBytes": 7592,
+      "entry": false
+    },
+    {
+      "file": "static/js/336.059d99ba.chunk.js",
+      "bytes": 13142,
+      "gzipBytes": 6194,
+      "entry": false
+    },
+    {
+      "file": "static/js/929.f8d01d27.chunk.js",
+      "bytes": 10794,
+      "gzipBytes": 4536,
+      "entry": false
+    },
+    {
+      "file": "static/js/98.7010cc66.chunk.js",
+      "bytes": 9921,
+      "gzipBytes": 4047,
+      "entry": false
+    },
+    {
+      "file": "static/js/467.f00c355b.chunk.js",
+      "bytes": 8317,
+      "gzipBytes": 3153,
+      "entry": false
+    },
+    {
+      "file": "static/js/509.873ddbb2.chunk.js",
+      "bytes": 7775,
+      "gzipBytes": 3024,
+      "entry": false
+    },
+    {
+      "file": "static/js/254.f2df211e.chunk.js",
+      "bytes": 2797,
+      "gzipBytes": 1347,
+      "entry": false
+    },
+    {
+      "file": "static/js/927.55d944fb.chunk.js",
+      "bytes": 2447,
+      "gzipBytes": 1287,
+      "entry": false
+    }
+  ]
+}

@@ -1,83 +1,55 @@
-const { exec: _exec } = require("child_process");
-const { rimraf } = require("rimraf");
-const { promisify } = require("util");
-const { rename } = require("node:fs/promises");
-const { readdir, mkdir } = require("fs/promises");
-const path = require("path");
-const exec = promisify(_exec);
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const { spawn } = require("node:child_process");
 
-// -----
-// CONFIGURATION
-// -----
-const src = "build";
-const dest = "dist";
-const cmd = "craco build";
-
-const ESeverity = {
-    log: "log",
-    info: "info",
-    warn: "warn",
-    error: "error"
-};
-
-const EColors = {
-    black: 30,
-    red: 31,
-    green: 32,
-    yellow: 33,
-    blue: 34,
-    magenta: 35,
-    cyan: 36,
-    white: 37,
-    grey: 90,
-};
-
-run();
-async function run() {
-    try {
-        log(ESeverity.info, `Setting up ${dest} folder...`, EColors.grey);
-        await rimraf(dest, { filter: (path) => !/\.git$/.test(path) });
-    } catch (ex) {
-        console.error("Setup failed", ex);
-        return;
-    }
-
-    try {
-        log(ESeverity.info, "Starting build...", EColors.grey);
-        await exec(cmd);
-    } catch (ex) {
-        console.error("Build failed", ex);
-        return;
-    }
-
-    try {
-        log(ESeverity.info, `Moving ${src}...`, EColors.grey);
-        const files = await readdir(src, { recursive: true, withFileTypes: true });
-        for (const file of files) {
-            const directory = path.relative(src, file.path);
-            if (file.isDirectory()) {
-                await mkdir(path.join(dest, directory, file.name), { recursive: true });
-                continue;
-            }
-            const filepath = path.join(directory, file.name);
-            await rename(path.join(src, filepath), path.join(dest, filepath));
-        }
-    } catch (ex) {
-        console.error("Move failed", ex);
-        return;
-    }
-
-    try {
-        log(ESeverity.info, "Cleaning up...", EColors.grey);
-        await rimraf(src);
-    } catch (ex) {
-        console.error("Cleanup failed", ex);
-        return;
-    }
-
-    log(ESeverity.log, "Build finished. Don't forget to commit and push!", EColors.green);
+async function directory(root, name, create = false) {
+    const target = path.resolve(root, name);
+    if (path.dirname(target) !== root || target === root) throw new Error("Build target must be a direct project child.");
+    if (create) await fs.mkdir(target, { recursive: true });
+    const stat = await fs.lstat(target);
+    if (!stat.isDirectory() || stat.isSymbolicLink() || await fs.realpath(target) !== target) throw new Error("Refusing linked build directory: " + target);
+    return target;
 }
-
-function log(severity, message, color) {
-    console[severity](`\u001b[${color}m${message}\u001b[0m`);
+async function entries(directory) { return (await fs.readdir(directory)).filter(name => name !== ".git"); }
+async function clear(root, target) {
+    // Recheck resolved paths immediately before recursive removal. Never remove a worktree's .git.
+    await directory(root, path.basename(target));
+    for (const name of await entries(target)) await fs.rm(path.join(target, name), { recursive: true, force: true });
 }
+async function copyContents(from, to) {
+    for (const name of await entries(from)) await fs.cp(path.join(from, name), path.join(to, name), { recursive: true, dereference: false, verbatimSymlinks: true });
+}
+async function runBuild(root, compile) {
+    root = await fs.realpath(root);
+    // CRA empties its output directory. Reject a linked build path before invoking it.
+    await directory(root, "build", true);
+    // No change to the deployed worktree until compilation and output validation succeed.
+    await compile();
+    const source = await directory(root, "build");
+    await fs.access(path.join(source, "index.html"));
+    const target = await directory(root, "dist", true);
+    const backup = await fs.mkdtemp(path.join(root, ".dist-backup-"));
+    await copyContents(target, backup);
+    try {
+        await clear(root, target); await copyContents(source, target);
+    } catch (error) {
+        try { await clear(root, target); await copyContents(backup, target); }
+        catch (rollback) { throw new Error("Publish and rollback failed. Previous output is retained at " + backup, { cause: rollback }); }
+        throw new Error("Publish failed; previous output restored. Backup retained at " + backup, { cause: error });
+    }
+    await directory(root, path.basename(backup));
+    await fs.rm(backup, { recursive: true });
+}
+function compile() {
+    return new Promise((resolve, reject) => {
+        const child = spawn(process.execPath, [require.resolve("@craco/craco/dist/bin/craco.js"), "build"], {
+            cwd: __dirname, stdio: "inherit", env: { ...process.env, BUILD_PATH: "build" },
+        });
+        child.on("error", reject);
+        child.on("exit", code => code === 0 ? resolve() : reject(new Error("Production build failed (exit " + code + ").")));
+    });
+}
+if (require.main === module) runBuild(__dirname, compile).then(() => {
+    console.log("Build copied to dist; its Git worktree is preserved. No commit or push was performed.");
+}).catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = { runBuild };

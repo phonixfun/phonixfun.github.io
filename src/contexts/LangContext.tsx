@@ -1,65 +1,29 @@
-import { PropsWithChildren, createContext, useEffect, useState } from "react";
+import { PropsWithChildren, createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { LangKey, LangProps, Translation, languages, translations } from "@data/lang";
-import { getParam } from "@utils/Params";
+import { createTranslator } from "../data/messages";
 
-export type Translations = { [key in LangKey]: Translation };
-
-export function isLangKey(s: string): s is LangKey {
-    return s in translations;
+export function isLangKey(value: string | null): value is LangKey {
+    return value !== null && Object.prototype.hasOwnProperty.call(translations, value);
 }
-
-export type LangState = {
-    translation: Translation;
-    selected: LangProps;
-};
-
-export type LangContextProps = {
-    lang: LangState;
-    select: (prop: LangKey) => void;
-    languages: Record<LangKey, LangProps>;
-    setState?: React.Dispatch<React.SetStateAction<LangState>>;
+export function initialLanguage(): LangKey {
+    const param = new URLSearchParams(window.location.search).get("lang");
+    if (isLangKey(param)) return param;
+    try { const saved = localStorage.getItem("lang"); if (isLangKey(saved)) return saved; } catch { /* Restricted storage must not prevent startup. */ }
+    return "id";
 }
-
-export const langContext: LangContextProps = {
-    lang: {
-        translation: translations.id,
-        selected: languages.id
-    },
-    select: (prop: LangKey) => {
-        langContext.lang.translation = (translations as Translations)[prop];
-        const language = languages[prop];
-        if (language) {
-            langContext.lang.selected = language as LangProps;
-        }
-        if (langContext.setState) {
-            langContext.setState({ ...langContext.lang });
-        }
-        localStorage.setItem("lang", prop);
-    },
-    languages: languages
-}
-
-export const LangContext = createContext<LangContextProps>(langContext);
-
+export type LangState = { translation: Translation; selected: LangProps };
+export type LangContextProps = { lang: LangState; select: (key: LangKey) => void; languages: typeof languages; t: ReturnType<typeof createTranslator> };
+export const LangContext = createContext<LangContextProps>({
+    lang: { translation: translations.id, selected: languages.id }, select: () => undefined, languages, t: createTranslator("id"),
+});
+export const useText = () => useContext(LangContext).t;
 export function LangContextProvider({ children }: PropsWithChildren) {
-    const [init, setInit] = useState(false);
-    const [lang, setLang] = useState(langContext.lang);
-    langContext.setState = setLang;
-    langContext.lang = lang;
+    const [key, setKey] = useState<LangKey>(initialLanguage);
+    const select = useCallback((next: LangKey) => { if (isLangKey(next)) setKey(next); }, []);
     useEffect(() => {
-        const param = getParam("lang", "");
-        const lang = localStorage.getItem("lang");
-        if (isLangKey(param)) {
-            langContext.select(param);
-        } else if (lang !== null) {
-            langContext.select(lang as LangKey);
-        }
-        setInit(true);
-    }, []);
-
-    return (
-        <LangContext.Provider value={langContext}>
-            {init && children}
-        </LangContext.Provider>
-    );
+        document.documentElement.lang = key;
+        try { localStorage.setItem("lang", key); } catch { /* Language remains usable without persistent preferences. */ }
+    }, [key]);
+    const value = useMemo(() => ({ lang: { translation: translations[key], selected: languages[key] }, select, languages, t: createTranslator(key) }), [key, select]);
+    return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 }

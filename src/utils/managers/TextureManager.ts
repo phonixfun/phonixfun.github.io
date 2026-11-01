@@ -1,100 +1,48 @@
-import { useTexture, useKTX2 } from "@react-three/drei";
-import { assetPath } from "@utils/Config";
-import { LinearFilter, NoColorSpace, RepeatWrapping, Texture, UVMapping, UnsignedByteType, Vector2, Vector3, Vector4 } from "three";
+import { LinearFilter, LinearMipmapLinearFilter, NearestFilter, NoColorSpace, RepeatWrapping, Texture, Vector2 } from "three";
 
-type Key = Omit<Texture,
-    /* Read-only properties */ "id" | "isTexture" | "isRenderTargetTexture" | "isArrayTexture" |
-    /* Auto-generated properties */ "uuid" | "image" | "internalFormat" | "matrix" | "version" | "source" | "mipmaps" | "format" |
-    /* Unnecessary properties */ "needsUpdate" | "needsPMREMUpdate" | "userData" | "pmremVersion" | "width" | "height" | "depth" | "renderTarget" |
-    /* Deprecated properties */ "encoding" |
-    /* Methods */ "updateMatrix" | "copy" | "clone" | "toJSON" | "dispose" | "transformUv" | "clone" | "onUpdate" | "updateRanges" | "addUpdateRange" | "clearUpdateRanges" | "setValues" |
-    /* Inherited EventDispatcher */ "addEventListener" | "hasEventListener" | "removeEventListener" | "dispatchEvent"
->;
-
-export type TextureConfig = Omit<Key, "name">;
-
-const defaultConfig: TextureConfig = {
-    mapping: UVMapping,
-    channel: 0,
-    wrapS: RepeatWrapping,
-    wrapT: RepeatWrapping,
-    magFilter: LinearFilter,
-    minFilter: LinearFilter,
-    anisotropy: 1,
-    type: UnsignedByteType,
-    matrixAutoUpdate: true,
-    offset: new Vector2(0, 0),
-    repeat: new Vector2(1, 1),
-    center: new Vector2(0, 0),
-    rotation: 0,
-    generateMipmaps: true,
-    premultiplyAlpha: false,
-    flipY: false,
-    unpackAlignment: 4,
-    colorSpace: NoColorSpace,
+export type TextureConfig = Pick<Texture, "wrapS" | "wrapT" | "magFilter" | "minFilter" | "anisotropy" | "channel" | "colorSpace" | "flipY" | "generateMipmaps" | "rotation" | "offset" | "repeat" | "center">;
+export interface TextureLease { texture: Texture; users: number; timer?: ReturnType<typeof setTimeout> }
+const pools = new WeakMap<Texture, Map<string, TextureLease>>();
+const defaults: TextureConfig = {
+    wrapS: RepeatWrapping, wrapT: RepeatWrapping, magFilter: LinearFilter, minFilter: LinearMipmapLinearFilter,
+    anisotropy: 1, channel: 0, colorSpace: NoColorSpace, flipY: false, generateMipmaps: true, rotation: 0,
+    offset: new Vector2(), repeat: new Vector2(1, 1), center: new Vector2(),
 };
-
-export class TextureManager {
-    private static sources: Record<string, Texture> = {};
-    public static textures: Map<Key, Texture> = new Map<Key, Texture>();
-
-    private static get(key: Key) {
-        function isEqual(val1: any, val2: any) {
-            if (typeof val1 !== typeof val2) return false;
-            if (val1 === val2) return true;
-            if (val1 instanceof Vector2 && val2 instanceof Vector2) return val1.equals(val2);
-            if (val1 instanceof Vector3 && val2 instanceof Vector3) return val1.equals(val2);
-            if (val1 instanceof Vector4 && val2 instanceof Vector4) return val1.equals(val2);
-            if (Array.isArray(val1) && Array.isArray(val2)) {
-                if (val1.length !== val2.length) return false;
-                for (let i = 0; i < val1.length; ++i) {
-                    if (!isEqual(val1[i], val2[i])) return false;
-                }
-                return true;
-            }
-            return false;
-        }
-
-        for (let [k, v] of TextureManager.textures) {
-            let match: boolean = true;
-            for (let prop in key) {
-                const val1 = key[prop as keyof Key];
-                const val2 = k[prop as keyof Key];
-                if (isEqual(val1, val2)) continue;
-                match = false;
-                break;
-            }
-            if (match) return v;
-        }
-        return null;
+export function textureKey(config: Partial<TextureConfig>) {
+    return JSON.stringify(Object.entries(config).sort(([a], [b]) => a.localeCompare(b)));
+}
+/** Loader sources belong to useLoader's cache. Configured clones belong to mounted consumers. */
+export function managedTexture(source: Texture, config: Partial<TextureConfig> = {}) {
+    const resolved = { ...defaults, ...config };
+    if (!resolved.generateMipmaps && resolved.minFilter !== NearestFilter) resolved.minFilter = LinearFilter;
+    if (resolved.minFilter === LinearFilter || resolved.minFilter === NearestFilter) resolved.generateMipmaps = false;
+    const key = textureKey(resolved);
+    let pool = pools.get(source);
+    if (!pool) { pool = new Map(); pools.set(source, pool); }
+    let lease = pool.get(key);
+    if (!lease) {
+        const texture = source.clone();
+        Object.assign(texture, resolved, { offset: resolved.offset.clone(), repeat: resolved.repeat.clone(), center: resolved.center.clone() });
+        texture.needsUpdate = true;
+        lease = { texture, users: 0 }; pool.set(key, lease);
+        // Abandoned Suspense renders never retain a lease. Do not keep their clones indefinitely.
+        const unused = lease;
+        unused.timer = setTimeout(() => { if (!unused.users) { unused.texture.dispose(); if (pool!.get(key) === unused) pool!.delete(key); } }, 1000);
     }
-
-    public static use(source: Texture, config: Partial<TextureConfig> = {}) {
-        TextureManager.sources[source.name] = source;
-
-        const c: TextureConfig = { ...defaultConfig, ...config };
-
-        const key: Key = { name: source.name, ...c };
-        const tex = TextureManager.get(key);
-
-        if (!tex) {
-            const copy = source.clone();
-            for (let prop in c) {
-                const p = prop as keyof TextureConfig;
-                const val = c[p];
-                (copy as any)[p] = val;
-            }
-            copy.needsUpdate = true;
-            TextureManager.textures.set(key, copy);
-            return copy;
-        }
-        return tex;
-    }
-};
-
-export function useManagedTexture(name: string, config: Partial<TextureConfig> = {}) {
-    /* eslint-disable-next-line react-hooks/rules-of-hooks */
-    const source = /\.ktx2$/i.test(name) ? useKTX2(name, assetPath("/libs/basis/")) : useTexture(name);
-    source.name = name;
-    return TextureManager.use(source, config);
+    const entry = lease;
+    return {
+        texture: entry.texture,
+        retain() {
+            if (entry.timer) clearTimeout(entry.timer);
+            // A Suspense render may commit after an unused clone was released.
+            if (pool!.get(key) !== entry) { pool!.set(key, entry); entry.texture.needsUpdate = true; }
+            entry.users++;
+            return () => {
+                entry.users--;
+                if (entry.users === 0) entry.timer = setTimeout(() => {
+                    if (entry.users === 0) { entry.texture.dispose(); if (pool!.get(key) === entry) pool!.delete(key); }
+                }, 0);
+            };
+        },
+    };
 }

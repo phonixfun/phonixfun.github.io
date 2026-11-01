@@ -18,7 +18,9 @@ export function Registration({ theme, onBack, onComplete }: RegistrationProps) {
     const { lang: { translation: { registration: text } } } = useContext(LangContext);
     const [players, setPlayers] = useState<Pair<PlayerInput>>([emptyPlayer(), emptyPlayer()]);
     const [catalog, setCatalog] = useState<VocabularyCatalog | null>(null);
-    const [ready, setReady] = useState(false);
+    const [storageReady, setStorageReady] = useState(false);
+    const ready = !!catalog && storageReady;
+    const [loadErrors, setLoadErrors] = useState<{ vocabulary?: string; storage?: string }>({});
     const [error, setError] = useState<string | null>(null);
     const [saving, setSaving] = useState(false);
     const [retry, setRetry] = useState(0);
@@ -29,16 +31,17 @@ export function Registration({ theme, onBack, onComplete }: RegistrationProps) {
         mounted.current = true;
         let active = true;
         const controller = new AbortController();
-        setReady(false); setCatalog(null); setError(null);
-        Promise.all([loadVocabulary(assetPath("/data/words.json"), controller.signal), repository.getLastRegistration()])
-            .then(([loaded, last]) => {
-                if (!active) return;
-                setCatalog(loaded);
-                if (last) setPlayers(last.participants.map(({ name, schoolName, gradeLevel }) => ({ name, schoolName, gradeLevel })) as Pair<PlayerInput>);
-                setReady(true);
-            }).catch(() => { if (active) setError(text.loadError); });
+        setStorageReady(false); setCatalog(null); setError(null); setLoadErrors({});
+        loadVocabulary(assetPath("/data/words.json"), controller.signal)
+            .then(loaded => { if (active) setCatalog(loaded); })
+            .catch(() => { if (active) setLoadErrors(current => ({ ...current, vocabulary: text.vocabularyError })); });
+        repository.getLastRegistration().then(last => {
+            if (!active) return;
+            if (last) setPlayers(last.participants.map(({ name, schoolName, gradeLevel }) => ({ name, schoolName, gradeLevel })) as Pair<PlayerInput>);
+            setStorageReady(true);
+        }).catch(() => { if (active) setLoadErrors(current => ({ ...current, storage: text.storageError })); });
         return () => { active = false; mounted.current = false; controller.abort(); };
-    }, [theme, retry, text.loadError]);
+    }, [theme, retry, text.vocabularyError, text.storageError]);
 
     function updatePlayer(seat: 0 | 1, field: keyof PlayerInput, value: string) {
         setPlayers(current => current.map((player, index) => index === seat ? { ...player, [field]: value } : player) as Pair<PlayerInput>);
@@ -66,8 +69,9 @@ export function Registration({ theme, onBack, onComplete }: RegistrationProps) {
             <button type="button" onClick={onBack} disabled={saving}>{text.back}</button>
             <div><h1 id="registration-title">{text.title}</h1><p>{text.description}</p></div>
         </div>
-        {!ready && !error && <p role="status">{text.loading}</p>}
-        {error && <div className={styles.error} role="alert"><p>{error}</p>{!ready && <button type="button" onClick={() => setRetry(value => value + 1)}>{text.retry}</button>}</div>}
+        {!catalog && !loadErrors.vocabulary && <p role="status">{text.loadingVocabulary}</p>}
+        {!storageReady && !loadErrors.storage && <p role="status">{text.loadingStorage}</p>}
+        {(error || loadErrors.vocabulary || loadErrors.storage) && <div className={styles.error} role="alert">{error && <p>{error}</p>}{loadErrors.vocabulary && <p>{loadErrors.vocabulary}</p>}{loadErrors.storage && <p>{loadErrors.storage}</p>}{!ready && <button type="button" onClick={() => setRetry(value => value + 1)}>{text.retry}</button>}</div>}
         <form onSubmit={submit}>
             <div className={styles.players}>
                 {([0, 1] as const).map(seat => <fieldset key={seat} disabled={!ready || saving}>

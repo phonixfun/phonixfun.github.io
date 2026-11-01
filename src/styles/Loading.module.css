@@ -1,0 +1,7 @@
+.notice, .blocking { position: fixed; z-index: 110; pointer-events: none; font: 15px/1.4 system-ui, sans-serif; }
+.notice { bottom: max(10px, env(safe-area-inset-bottom)); left: max(10px, env(safe-area-inset-left)); max-width: min(480px, calc(100% - 24px)); }
+.notice > div, .blocking > div { background: #142d27f5; border: 1px solid #a8beaf; border-radius: 12px; padding: 10px 16px; }
+.blocking { inset: 0; display: grid; place-items: center; padding: 85px 20px 20px; background: #101c18bb; }
+.blocking > div { max-width: 560px; pointer-events: auto; text-align: center; }
+.notice p, .blocking p { font: inherit; margin: 8px 0; }
+.notice button, .blocking button { pointer-events: auto; min-height: 44px; padding: 8px 16px; border: 1px solid #a8beaf; border-radius: 10px; background: #edf2df; color: #16372d; font-size: 18px; }
