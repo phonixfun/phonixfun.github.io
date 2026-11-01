@@ -1,87 +1,391 @@
 {
+  "schemaVersion": 1,
+  "version": "2026-11-01",
+  "themes": {
     "1": [
-        "Going",
-        "Borrowing",
-        "Dancing",
-        "Drinking",
-        "Cleaning",
-        "Playing",
-        "Writing",
-        "Discussing",
-        "Reading",
-        "Eating",
-        "Swimming",
-        "Drawing",
-        "Having",
-        "Doing",
-        "Buying"
+      {
+        "id": "theme1-going",
+        "text": "Going",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-borrowing",
+        "text": "Borrowing",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-dancing",
+        "text": "Dancing",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-drinking",
+        "text": "Drinking",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-cleaning",
+        "text": "Cleaning",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-playing",
+        "text": "Playing",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-writing",
+        "text": "Writing",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-discussing",
+        "text": "Discussing",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-reading",
+        "text": "Reading",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-eating",
+        "text": "Eating",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-swimming",
+        "text": "Swimming",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-drawing",
+        "text": "Drawing",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-having",
+        "text": "Having",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-doing",
+        "text": "Doing",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme1-buying",
+        "text": "Buying",
+        "durationSeconds": 3
+      }
     ],
     "2": [
-        "Bedroom",
-        "Livingroom",
-        "Garage",
-        "Kitchen",
-        "Diningroom",
-        "Bathroom",
-        "Breakfast",
-        "Schoolyard",
-        "Lunch",
-        "Fan",
-        "Drawer",
-        "Sleep",
-        "Study",
-        "Watch",
-        "Dinner"
+      {
+        "id": "theme2-bedroom",
+        "text": "Bedroom",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-livingroom",
+        "text": "Livingroom",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-garage",
+        "text": "Garage",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-kitchen",
+        "text": "Kitchen",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-diningroom",
+        "text": "Diningroom",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-bathroom",
+        "text": "Bathroom",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-breakfast",
+        "text": "Breakfast",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-schoolyard",
+        "text": "Schoolyard",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-lunch",
+        "text": "Lunch",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-fan",
+        "text": "Fan",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-drawer",
+        "text": "Drawer",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-sleep",
+        "text": "Sleep",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-study",
+        "text": "Study",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-watch",
+        "text": "Watch",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme2-dinner",
+        "text": "Dinner",
+        "durationSeconds": 3
+      }
     ],
     "3": [
-        "Table",
-        "Lamp",
-        "Cupboard",
-        "Picture",
-        "Shelf",
-        "Vase",
-        "Television",
-        "Sofa",
-        "Clock",
-        "Bed",
-        "Pillow",
-        "Bolster",
-        "Wardrobe",
-        "Radio",
-        "Chair"
+      {
+        "id": "theme3-table",
+        "text": "Table",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-lamp",
+        "text": "Lamp",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-cupboard",
+        "text": "Cupboard",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-picture",
+        "text": "Picture",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-shelf",
+        "text": "Shelf",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-vase",
+        "text": "Vase",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-television",
+        "text": "Television",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-sofa",
+        "text": "Sofa",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-clock",
+        "text": "Clock",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-bed",
+        "text": "Bed",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-pillow",
+        "text": "Pillow",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-bolster",
+        "text": "Bolster",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-wardrobe",
+        "text": "Wardrobe",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-radio",
+        "text": "Radio",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme3-chair",
+        "text": "Chair",
+        "durationSeconds": 3
+      }
     ],
     "4": [
-        "Plate",
-        "Spoon",
-        "Fork",
-        "Glass",
-        "Bowl",
-        "Pan",
-        "Stove",
-        "Frying pan",
-        "Water",
-        "Bathtub",
-        "Soap",
-        "Toothpaste",
-        "Shampoo",
-        "Towel",
-        "Dipper"
+      {
+        "id": "theme4-plate",
+        "text": "Plate",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-spoon",
+        "text": "Spoon",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-fork",
+        "text": "Fork",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-glass",
+        "text": "Glass",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-bowl",
+        "text": "Bowl",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-pan",
+        "text": "Pan",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-stove",
+        "text": "Stove",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-frying-pan",
+        "text": "Frying pan",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-water",
+        "text": "Water",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-bathtub",
+        "text": "Bathtub",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-soap",
+        "text": "Soap",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-toothpaste",
+        "text": "Toothpaste",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-shampoo",
+        "text": "Shampoo",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-towel",
+        "text": "Towel",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme4-dipper",
+        "text": "Dipper",
+        "durationSeconds": 3
+      }
     ],
     "5": [
-        "Bike",
-        "Plane",
-        "Truck",
-        "Bus",
-        "Pedicab",
-        "Car",
-        "Motorcycle",
-        "Train",
-        "Helicopter",
-        "Boat",
-        "Ship",
-        "Ride",
-        "Drive",
-        "Market",
-        "School"
+      {
+        "id": "theme5-bike",
+        "text": "Bike",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-plane",
+        "text": "Plane",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-truck",
+        "text": "Truck",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-bus",
+        "text": "Bus",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-pedicab",
+        "text": "Pedicab",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-car",
+        "text": "Car",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-motorcycle",
+        "text": "Motorcycle",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-train",
+        "text": "Train",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-helicopter",
+        "text": "Helicopter",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-boat",
+        "text": "Boat",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-ship",
+        "text": "Ship",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-ride",
+        "text": "Ride",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-drive",
+        "text": "Drive",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-market",
+        "text": "Market",
+        "durationSeconds": 3
+      },
+      {
+        "id": "theme5-school",
+        "text": "School",
+        "durationSeconds": 3
+      }
     ]
+  }
 }

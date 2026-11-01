@@ -1,0 +1,33 @@
+.hud { position: absolute; inset: 0; pointer-events: none; font-size: 18px; }
+.hud button, .hud audio { pointer-events: auto; }
+.hud button:not(.pauseButton), .review button { min-height: 44px; padding: 8px 18px; border: 1px solid #a8beaf; border-radius: 12px; color: #16372d; background: #f0f4df; font-size: 18px; cursor: pointer; }
+.hud button:disabled, .review button:disabled { opacity: .5; cursor: default; }
+.hud button:focus-visible, .review button:focus-visible { outline: 3px solid #ffda76 !important; outline-offset: 3px; }
+.actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+.toolbar { position: absolute; top: 12px; left: 12px; display: flex; align-items: center; gap: 8px; z-index: 5; }
+.hud .pauseButton { width: 70px; height: 70px; max-width: none; padding: 0; }
+@media (max-height: 550px) { .hud .pauseButton { width: 50px; height: 50px; } }
+.side { position: absolute; left: 18%; width: 64%; text-align: center; bottom: 12px; }
+.sideTop { bottom: auto; top: 12px; transform: rotate(180deg); }
+.side p { margin: 3px 0; }
+.name { color: #ffe09a; overflow-wrap: anywhere; }
+.side h2 { font-size: 22px; margin: 3px 0; }
+.side small { font-family: system-ui, sans-serif; font-size: 13px; }
+.recordPanel, .dialog { pointer-events: auto; width: min(650px, calc(100vw - 32px)); max-height: calc(100dvh - 100px); overflow-y: auto; padding: 20px; border: 1px solid #a8beaf; border-radius: 18px; background: rgba(15, 35, 28, .97); color: #f7f7e9; text-align: center; }
+.recordPanel { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.recordPanel.flip { transform: translate(-50%, -50%) rotate(180deg); }
+.recordPanel h1 { font-size: clamp(28px, 5vw, 52px); margin: 6px 0; overflow-wrap: anywhere; }
+.recordPanel p { margin: 8px 0; }
+.recordPanel .primary { background: #ffda76; font-size: 24px; min-width: 150px; }
+.countdown { min-height: 32px; font-size: 25px; color: #ffda76; }
+.error { color: #ffd0a6; }
+.overlay { position: absolute; inset: 0; pointer-events: auto; background: #101c18cc; display: flex; align-items: center; justify-content: center; z-index: 10; }
+.dialog h2 { margin: 0 0 12px; }
+.review { height: 100dvh; overflow: auto; background: #11251f; color: #f3f5e9; padding: 24px max(20px, calc((100vw - 1000px)/2)); font-size: 18px; pointer-events: auto; }
+.review h1 { font-size: 34px; }.review h2 { font-size: 27px; margin-top: 32px; }
+.review table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.review th, .review td { border-bottom: 1px solid #52695c; text-align: left; vertical-align: top; padding: 12px 8px; overflow-wrap: anywhere; }
+.review th:first-child { width: 30%; }
+.attempt { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 12px; }
+.attempt span { font-family: system-ui, sans-serif; font-size: 14px; }.attempt audio { max-width: 100%; }
+@media(max-height: 500px) { .recordPanel { padding: 10px 20px; max-height: calc(100dvh - 24px); width: min(550px, calc(100vw - 180px)); }.recordPanel p { font-size: 15px; margin: 4px 0; }.recordPanel h1 { font-size: 32px; }.side { bottom: 4px; }.sideTop { bottom: auto; top: 4px; }.side h2 { font-size: 18px; }.toolbar { flex-direction: column; } }

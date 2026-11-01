@@ -17,6 +17,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    overflow-y: auto;
 }
 
 .blur {
@@ -42,7 +43,6 @@
 
 .buttons {
     max-width: calc(100% - 20px);
-    max-height: calc(100% - 300px);
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -66,6 +66,10 @@
 }
 
 .button {
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    flex-shrink: 0;
     border: 1px solid gray;
     border-radius: 70px;
     width: 400px;
@@ -92,11 +96,13 @@
 }
 
 .button:hover {
-    background-color: lightgray;
+    background-color: #edf2df;
+    color: #16372d;
 }
 
 .button.active {
     background-color: lightskyblue;
+    color: #16372d;
 }
 
 .button.disabled {
@@ -104,6 +110,8 @@
     pointer-events: none;
     cursor: initial;
 }
+.button:disabled { opacity: 0.5; cursor: default; }
+.button:focus-visible { outline: 3px solid #ffda76 !important; outline-offset: 3px; }
 
 .theme .button {
     width: 200px;
@@ -167,6 +175,10 @@
     font-size: 24px;
     text-align: center;
 }
+
+.playerName { color: #ffe09a; font-size: 20px; overflow-wrap: anywhere; }
+.playerName small { font-size: 15px; }
+.wordPlayer { position: absolute; top: -30px; font-size: 20px; color: #ffe09a; }
 
 .word {
     position: fixed;
@@ -234,14 +246,29 @@
 .credits .button:hover {
     text-decoration: underline;
     background-color: transparent;
+    color: white;
 }
 
 .creditscreen h3 {
     font-size: 30px;
     margin-bottom: 10px;
-    margin-top: 60px;
+    margin-top: 24px;
 }
+
+.creditscreen { overflow-y: auto; justify-content: flex-start; padding: 100px 20px 30px; }
 
 .creditscreen span {
     font-size: 20px;
+}
+
+@media (max-height: 550px) {
+    .menu { justify-content: flex-start; padding: 20px 20px 24px; }
+    .menu h3 { font-size: 28px; margin: 12px 0; }
+    .buttons { flex-wrap: nowrap; }
+    .button { height: 48px; font-size: 22px; }
+    .button.back { width: 50px; height: 50px; top: 12px; left: 12px; }
+    .theme { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+    .theme .button { width: 130px; }
+    .controls { margin-top: 16px; }
+    .credits { position: static; margin-top: 16px; align-self: flex-end; }
 }

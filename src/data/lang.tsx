@@ -1,4 +1,3 @@
-import { Action } from "@components/Game";
 import { ModalProps } from "@components/Modal";
 import { Theme } from "@utils/Theme";
 
@@ -34,6 +33,13 @@ export type Translation = Readonly<{
     microphone: string;
     allowMic: string;
     landscape: string;
+    registration: {
+        title: string; description: string; back: string; continue: string; start: string;
+        playerOne: string; playerTwo: string; seatOne: string; seatTwo: string;
+        name: string; schoolName: string; gradeLevel: string; copySchool: string;
+        loading: string; saving: string; retry: string; loadError: string; saveError: string; storageFull: string;
+        localNotice: string; savedSessions: string; noSessions: string; theme: string; words: string;
+    };
     themes: Record<Theme, string> & {
         choose: string;
     };
@@ -42,7 +48,7 @@ export type Translation = Readonly<{
         cancel: string;
         quit: ModalProps;
     };
-    gameplay: Record<Action, string> & {
+    gameplay: {
         yourTurn: string;
         oppTurn: string;
         wait: string;
@@ -74,6 +80,21 @@ export const translations: Record<Key, Translation> = {
         microphone: "Harap izinkan akses ke mikrofon anda.",
         allowMic: "Izinkan mikrofon",
         landscape: "Silakan ubah perangkat ke lanskap",
+        registration: {
+            title: "Siapa yang bermain?",
+            description: "Isi data kedua pemain, lalu duduk di sisi papan dengan nama kalian.",
+            back: "Kembali", continue: "Daftarkan pemain", start: "Mulai permainan",
+            playerOne: "Pemain 1", playerTwo: "Pemain 2",
+            seatOne: "Duduk di sisi bawah papan.", seatTwo: "Duduk di sisi atas papan, berhadapan dengan pemain 1.",
+            name: "Nama", schoolName: "Nama sekolah", gradeLevel: "Kelas",
+            copySchool: "Salin sekolah dan kelas pemain 1",
+            loading: "Memuat kosakata dan data tersimpan…", saving: "Menyimpan…", retry: "Coba lagi",
+            loadError: "Kosakata atau penyimpanan lokal belum tersedia. Periksa koneksi dan pengaturan peramban, lalu coba lagi.",
+            saveError: "Data belum berhasil disimpan. Periksa isian dan penyimpanan perangkat, lalu coba lagi.",
+            storageFull: "Penyimpanan perangkat penuh. Kosongkan ruang, lalu coba lagi.",
+            localNotice: "Data sesi disimpan di peramban pada perangkat ini. Menghapus data situs juga menghapus sesi tersimpan.",
+            savedSessions: "Sesi & penilaian", noSessions: "Belum ada sesi tersimpan.", theme: "Tema", words: "kata",
+        },
         themes: {
             choose: "Pilih tema",
             "1": "satu",
@@ -101,21 +122,6 @@ export const translations: Record<Key, Translation> = {
             "winText": "Selamat, anda menang! Anda mendapatkan $COUNT(kerang|kerang)!",
             "loseText": "Anda hanya memiliki $COUNT(kerang|kerang).",
 
-            "select": "Ketuk salah satu lubang anda.",
-            "confirm": "Lubang ini memiliki $COUNT(kerang|kerang). Ketuk lubang ini sekali lagi untuk memainkan langkah ini!",
-            "rechoose": "Lubang ini kosong. Pilih yang lain.",
-            "init": "",
-            "move": "",
-            "speak": "Ucapkan kata yang ditunjukkan di papan tulis.",
-            "speak-steal": "Ucapkan kata yang ditunjukkan di papan tulis.",
-            "speak-select": "Ucapkan kata yang ditunjukkan di papan tulis.",
-            "end": "",
-            "steal-init": "",
-            "steal-move": "",
-            "steal-end": "",
-            "clean-init": "",
-            "clean-move": "",
-            "clean-end": "",
         },
         credits: {
             "button": "Credits",
