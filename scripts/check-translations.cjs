@@ -37,6 +37,12 @@ for (const file of fs.readdirSync(localeDir).filter(name => name.endsWith(".json
 }
 
 const used = new Set();
+// HtmlWebpackPlugin injects escaped catalog values before the browser loads JavaScript.
+const html = fs.readFileSync(path.join(root, "public/index.html"), "utf8");
+for (const [, key] of html.matchAll(/<%-\s*require\("\.\.\/src\/data\/locales\/id\.json"\)\["([^"]+)"\]\s*%>/g)) {
+    if (!Object.hasOwn(base, key)) errors.push(`public/index.html: unknown key ${key}`);
+    used.add(key);
+}
 function inspect(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         const file = path.join(dir, entry.name);

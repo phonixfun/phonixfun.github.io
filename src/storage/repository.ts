@@ -182,7 +182,7 @@ export class LocalRepository {
     async deleteSession(id: string, expectedRevision: number): Promise<void> {
         await this.transaction(["sessions", "participants", "prompts", "recordings", "blobs", "assessments", "settings"], "readwrite", async tx => {
             const session = await this.requireSession(tx, id);
-            if (session.revision !== expectedRevision) throw new StorageError("conflict", "Sesi berubah. Muat ulang sebelum menghapus.");
+            if (session.revision !== expectedRevision) throw new StorageError("conflict", "Session changed. Reload before deleting.");
             const attempts: RecordingAttempt[] = await request(tx.objectStore("recordings").index("sessionId").getAll(id));
             for (const attempt of attempts) if (attempt.blobId) await request(tx.objectStore("blobs").delete(attempt.blobId));
             for (const name of ["participants", "prompts", "recordings", "assessments"]) {
@@ -336,7 +336,7 @@ export class LocalRepository {
             const session = await this.requireSession(tx, sessionId);
             const seat = participantSeat(session, playerId); sessionItem(session, itemId);
             const previous: Assessment | undefined = await request(tx.objectStore("assessments").get([sessionId, playerId, itemId]));
-            if (expectedRevision !== undefined && expectedRevision !== (previous?.revision ?? 0)) throw new StorageError("conflict", "Nilai ini berubah di tab lain. Muat ulang sebelum mengedit.");
+            if (expectedRevision !== undefined && expectedRevision !== (previous?.revision ?? 0)) throw new StorageError("conflict", "This score changed in another tab. Reload before editing.");
             const assessment: Assessment = { sessionId, playerId, itemId, score, revision: (previous?.revision ?? 0) + 1, updatedAt: new Date().toISOString() };
             session.assessments[seat] = { status: "draft", revision: session.assessments[seat].revision + 1 };
             if (session.status === "complete") session.status = "assessment";
@@ -359,8 +359,8 @@ export class LocalRepository {
         return this.transaction(["sessions", "assessments", "recordings", "blobs"], "readwrite", async tx => {
             const session = await this.requireSession(tx, sessionId);
             const seat = participantSeat(session, playerId);
-            if (expectedRevision !== undefined && expectedRevision !== session.assessments[seat].revision) throw new StorageError("conflict", "Penilaian berubah. Muat ulang sebelum menyelesaikan.");
-            if (session.completedItems[seat].length !== session.vocabulary.length) throw new ValidationError("Semua kata pemain ini harus direkam terlebih dahulu.");
+            if (expectedRevision !== undefined && expectedRevision !== session.assessments[seat].revision) throw new StorageError("conflict", "Assessment changed. Reload before finishing.");
+            if (session.completedItems[seat].length !== session.vocabulary.length) throw new ValidationError("All words for this player must be recorded first.");
             if (session.assessments[seat].status === "completed") return session;
             for (const item of session.vocabulary) {
                 const grade: Assessment | undefined = await request(tx.objectStore("assessments").get([sessionId, playerId, item.id]));

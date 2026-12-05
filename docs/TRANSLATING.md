@@ -2,7 +2,9 @@
 
 ## The file to edit
 
-Edit **[`src/data/locales/id.json`](../src/data/locales/id.json)** for Indonesian wording. This is the single catalog for menus, registration and placeholders, gameplay, recording, assessment, exports, errors, loading screens, accessibility labels, and the illustrated guide. It contains 299 messages, grouped alphabetically by screen or purpose.
+Edit **[`src/data/locales/id.json`](../src/data/locales/id.json)** for Indonesian wording. This is the single catalog for menus, registration and placeholders, gameplay, recording, assessment, exports, errors, loading screens, accessibility labels, and the illustrated guide. Messages are grouped alphabetically by screen or purpose.
+
+The HTML build inserts `app.javascriptDisabled` into the page as escaped text. This message works even when JavaScript is disabled and always uses the build's Indonesian catalog.
 
 The old `messages.id.json` and the message objects in `lang.tsx` have been replaced. `lang.ts` now contains only locale metadata and selection logic. `guide.ts` contains guide order and references to message keys, not Indonesian copy.
 

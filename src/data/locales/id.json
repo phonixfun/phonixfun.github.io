@@ -1,4 +1,5 @@
 {
+  "app.javascriptDisabled": "Aktifkan JavaScript untuk menggunakan Phonix Fun.",
   "app.title": "Phonix Fun",
   "assessment.attemptCount": "Jumlah rekaman",
   "assessment.boardResult": "Hasil papan: {scores} · {result}. Nilai pelafalan dihitung terpisah.",
